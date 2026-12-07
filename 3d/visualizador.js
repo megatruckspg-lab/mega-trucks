@@ -12,14 +12,14 @@ const D = Math.PI / 180;
    cam = posição da câmera dentro da cabine, m = peças que recebem o contorno,
    size = tamanho da representação do produto (metros), n = direção para fora */
 export const ZONES = {
-  banco:      { inside: true,  t: [2.3, 1.95, -0.05], cam: [3.12, 2.62, 0.35], m: ['banco'], size: 0.55, n: [1, 0.3, 0] },
-  painel:     { inside: true,  t: [3.12, 2.08, -0.1], cam: [2.05, 2.55, 0.3], m: ['painel'], size: 0.5, n: [-1, 0.4, 0] },
-  volante:    { inside: true,  t: [2.86, 2.18, -0.6], cam: [2.12, 2.5, -0.3], m: ['volante'], size: 0.35, n: [-1, 0.3, 0] },
-  assoalho:   { inside: true,  t: [2.65, 1.32, -0.35], cam: [2.0, 2.45, 0.25], m: ['assoalho'], size: 0.5, n: [0, 1, 0] },
+  banco:      { inside: true,  t: [2.25, 1.95, -0.6], cam: [2.95, 2.55, 0.35], m: ['banco'], size: 0.55, n: [1, 0.3, 0] },
+  painel:     { inside: true,  t: [3.0, 2.05, -0.1], cam: [2.15, 2.55, 0.45], m: ['painel'], size: 0.5, n: [-1, 0.4, 0] },
+  volante:    { inside: true,  t: [2.82, 2.12, -0.6], cam: [2.2, 2.5, -0.35], m: ['volante'], size: 0.35, n: [-1, 0.3, 0] },
+  assoalho:   { inside: true,  t: [2.72, 1.3, -0.3], cam: [2.05, 2.45, 0.3], m: ['assoalho'], size: 0.5, n: [0, 1, 0] },
   cortina:    { inside: true,  t: [3.28, 2.7, 0], cam: [1.95, 2.45, 0.1], m: ['cortina', 'parabrisa'], size: 0.55, n: [-1, 0, 0] },
-  geladeira:  { inside: true,  t: [1.6, 1.45, 0.3], cam: [2.75, 2.15, -0.05], m: ['geladeira'], size: 0.4, n: [1, 0.2, 0] },
+  geladeira:  { inside: true,  t: [1.99, 1.45, 0.05], cam: [2.8, 2.05, -0.1], m: ['geladeira'], size: 0.4, n: [1, 0.2, 0] },
   leito:      { inside: true,  t: [1.6, 1.82, -0.2], cam: [2.85, 2.5, 0.25], m: ['leito'], size: 0.5, n: [1, 0.5, 0] },
-  teto_int:   { inside: true,  t: [2.8, 3.12, 0], cam: [1.9, 2.25, 0.2], m: ['console'], size: 0.4, n: [0, -1, 0] },
+  teto_int:   { inside: true,  t: [2.55, 3.14, 0], cam: [2.0, 2.3, 0.3], m: ['console'], size: 0.4, n: [0, -1, 0] },
   farol:      { inside: false, t: [3.47, 1.58, -0.92], ext: [-28, 8, 3.2], m: ['farol'], size: 0.45, n: [1, 0, 0] },
   grade:      { inside: false, t: [3.47, 1.9, 0], ext: [0, 6, 3.8], m: ['grade'], size: 0.6, n: [1, 0, 0] },
   parachoque: { inside: false, t: [3.52, 1.15, 0], ext: [-15, 10, 4.2], m: ['parachoque'], size: 0.6, n: [1, 0, 0] },
@@ -41,7 +41,7 @@ export const ZONES = {
 
 const HOME = { t: [-0.2, 1.7, 0], ext: [-38, 14, 11.8] };
 const DOOR_OUT = { t: [2.75, 2.25, -1.3], ext: [-90, 6, 3.9] };
-const INSIDE_DEFAULT = { cam: [3.05, 2.62, 0.4], t: [1.9, 1.95, -0.25] };
+const INSIDE_DEFAULT = { cam: [2.3, 2.55, 0.5], t: [2.62, 2.35, 0.25] };
 
 /* ---------------- materiais ---------------- */
 function materiais() {
@@ -55,8 +55,16 @@ function materiais() {
     farol: new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xfff4dd, emissiveIntensity: 0.9, roughness: 0.2 }),
     lanterna: new THREE.MeshStandardMaterial({ color: 0xff3b30, emissive: 0xaa1010, emissiveIntensity: 0.6 }),
     ambar: new THREE.MeshStandardMaterial({ color: 0xffb020, emissive: 0xaa6a00, emissiveIntensity: 0.6 }),
-    forro: new THREE.MeshStandardMaterial({ color: 0x4a4b4e, roughness: 0.85, side: THREE.DoubleSide }),
-    tecido: new THREE.MeshStandardMaterial({ color: 0x2b2c30, roughness: 0.95 }),
+    forro: new THREE.MeshStandardMaterial({ color: 0x5c5d5f, roughness: 0.85, side: THREE.DoubleSide }),
+    forroClaro: new THREE.MeshStandardMaterial({ color: 0x8a8984, roughness: 0.9, side: THREE.DoubleSide }),
+    painelMat: new THREE.MeshStandardMaterial({ color: 0x2a2b2e, roughness: 0.7, metalness: 0.05 }),
+    couro: new THREE.MeshStandardMaterial({ color: 0x18181a, roughness: 0.45 }),
+    mostrador: new THREE.MeshStandardMaterial({ color: 0x0d1117, emissive: 0xd9e6ff, emissiveIntensity: 0.25, roughness: 0.3 }),
+    tela: new THREE.MeshStandardMaterial({ color: 0x0b1320, emissive: 0x2a6fc2, emissiveIntensity: 0.7, roughness: 0.2 }),
+    vermelho: new THREE.MeshStandardMaterial({ color: 0xc8181e, roughness: 0.6 }),
+    colchao: new THREE.MeshStandardMaterial({ color: 0x3a3c42, roughness: 1 }),
+    travesseiro: new THREE.MeshStandardMaterial({ color: 0xd8d6d0, roughness: 1 }),
+    tecido: new THREE.MeshStandardMaterial({ color: 0x34363b, roughness: 0.95 }),
     tapete: new THREE.MeshStandardMaterial({ color: 0x222224, roughness: 1 }),
     cortina: new THREE.MeshStandardMaterial({ color: 0x3a3b40, roughness: 1, side: THREE.DoubleSide }),
     geladeira: new THREE.MeshStandardMaterial({ color: 0x3d4045, roughness: 0.5, metalness: 0.3 })
@@ -196,50 +204,99 @@ function montarCaminhao(M) {
 
   // ---- interior ----
   const int = new THREE.Group(); int.name = 'interior'; cab.add(int);
+  const rbox = (w, h, d, r, mat, x, y, z) => {           // caixa com cantos arredondados
+    const sh = new THREE.Shape(); const hw = w / 2 - r, hh = h / 2 - r;
+    sh.moveTo(-hw, -h / 2); sh.lineTo(hw, -h / 2); sh.quadraticCurveTo(w / 2, -h / 2, w / 2, -hh); sh.lineTo(w / 2, hh); sh.quadraticCurveTo(w / 2, h / 2, hw, h / 2);
+    sh.lineTo(-hw, h / 2); sh.quadraticCurveTo(-w / 2, h / 2, -w / 2, hh); sh.lineTo(-w / 2, -hh); sh.quadraticCurveTo(-w / 2, -h / 2, -hw, -h / 2);
+    const gm = new THREE.ExtrudeGeometry(sh, { depth: d - 2 * Math.min(r, d / 3), bevelEnabled: true, bevelThickness: Math.min(r, d / 3), bevelSize: Math.min(r, d / 3) * 0.8, bevelSegments: 3, curveSegments: 6 });
+    gm.translate(0, 0, -(d - 2 * Math.min(r, d / 3)) / 2);
+    const m = new THREE.Mesh(gm, mat); m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true; return m;
+  };
+  // revestimentos
   const piso = box(2.2, 0.06, W - 0.08, M.forro, 2.28, 1.24, 0); int.add(piso);
-  const tapete = box(1.05, 0.015, W - 0.3, M.tapete, 2.7, 1.28, 0); tag(tapete, 'assoalho'); int.add(tapete);
   const fE = new THREE.Mesh(new THREE.PlaneGeometry(0.88, 2.0), M.forro); fE.position.set(1.66, 2.25, -(hz - 0.03)); int.add(fE);
   const fD = new THREE.Mesh(new THREE.PlaneGeometry(2.1, 2.0), M.forro); fD.position.set(2.25, 2.25, hz - 0.03); int.add(fD);
-  const forroTeto = new THREE.Mesh(new THREE.PlaneGeometry(2.1, W - 0.08), M.forro); forroTeto.rotation.x = Math.PI / 2; forroTeto.position.set(2.25, 3.24, 0); int.add(forroTeto);
+  const forroTeto = new THREE.Mesh(new THREE.PlaneGeometry(2.1, W - 0.08), M.forroClaro); forroTeto.rotation.x = Math.PI / 2; forroTeto.position.set(2.25, 3.24, 0); int.add(forroTeto);
   const forroTras = new THREE.Mesh(new THREE.PlaneGeometry(W - 0.08, 2.0), M.forro); forroTras.rotation.y = Math.PI / 2; forroTras.position.set(1.26, 2.25, 0); int.add(forroTras);
-  // painel
+  // tapetes
+  const tap = new THREE.Group();
+  [-0.6, 0.6].forEach(z => { tap.add(rbox(0.62, 0.55, 0.02, 0.05, M.tapete, 2.72, 1.285, z)); tap.children[tap.children.length - 1].rotation.x = -Math.PI / 2; });
+  tap.add(box(0.5, 0.015, 0.4, M.tapete, 2.72, 1.28, 0));
+  tag(tap, 'assoalho'); int.add(tap);
+  // painel envolvente
   const painel = new THREE.Group();
-  painel.add(box(0.36, 0.85, W - 0.1, M.grafite, 3.17, 1.7, 0));
-  const topo = box(0.55, 0.08, W - 0.1, M.grafite, 3.05, 2.15, 0); topo.rotation.z = 0.12; painel.add(topo);
-  painel.add(box(0.04, 0.22, 0.55, M.preto, 3.0, 2.02, -0.6));
-  painel.add(box(0.04, 0.16, 0.3, new THREE.MeshStandardMaterial({ color: 0x111820, emissive: 0x1d4a7a, emissiveIntensity: 0.5 }), 2.98, 2.03, 0.05));
+  painel.add(rbox(0.42, 0.8, W - 0.12, 0.06, M.painelMat, 3.15, 1.72, 0));
+  const tampa = rbox(0.6, 0.1, W - 0.12, 0.04, M.painelMat, 3.02, 2.14, 0); tampa.rotation.z = 0.14; painel.add(tampa);
+  const capuz = rbox(0.28, 0.14, 0.62, 0.05, M.preto, 2.93, 2.25, -0.6); painel.add(capuz);           // capuz do quadro
+  [-0.75, -0.45].forEach(z => {                                                                    // relógios
+    const anel = new THREE.Mesh(new THREE.TorusGeometry(0.075, 0.008, 8, 32), M.cromo); anel.position.set(2.935, 2.13, z); anel.rotation.y = Math.PI / 2; anel.rotation.x = 0.35; painel.add(anel);
+    const mostr = cyl(0.072, 0.072, 0.01, M.mostrador, 32); mostr.rotation.z = Math.PI / 2; mostr.rotation.x = 0.35; mostr.position.set(2.94, 2.13, z); painel.add(mostr);
+  });
+  const tela = box(0.03, 0.17, 0.3, M.tela, 2.92, 2.05, 0.02); tela.rotation.z = 0.3; painel.add(tela);  // central
+  for (let i = 0; i < 4; i++) painel.add(box(0.02, 0.06, 0.12, M.preto, 2.93, 1.88, -1.05 + i * 0.7));    // saídas de ar
+  painel.add(box(0.02, 0.18, 0.5, M.painelMat, 2.95, 1.72, 0.65));                                        // porta-luvas
+  painel.add(box(0.012, 0.02, 0.12, M.cromo, 2.94, 1.76, 0.65));
+  // console central e câmbio
+  painel.add(rbox(0.6, 0.32, 0.34, 0.05, M.painelMat, 2.72, 1.42, 0.02));
+  const alav = cyl(0.015, 0.015, 0.3, M.cromo, 8); alav.position.set(2.62, 1.72, -0.16); alav.rotation.z = 0.25; painel.add(alav);
+  const bola = new THREE.Mesh(new THREE.SphereGeometry(0.04, 16, 12), M.preto); bola.position.set(2.58, 1.87, -0.16); painel.add(bola);
   tag(painel, 'painel'); int.add(painel);
-  // volante
+  // volante, coluna e pedais
   const vol = new THREE.Group();
-  const aroV = new THREE.Mesh(new THREE.TorusGeometry(0.22, 0.025, 10, 32), M.preto); vol.add(aroV);
-  const raio = box(0.4, 0.04, 0.03, M.preto, 0, 0, 0); vol.add(raio);
-  vol.position.set(2.86, 2.18, -0.6); vol.rotation.y = Math.PI / 2; vol.rotation.x = 0; vol.rotateX(-0.5);
-  const coluna = cyl(0.035, 0.035, 0.45, M.preto, 10); coluna.position.set(2.98, 2.0, -0.6); coluna.rotation.z = 0.9; int.add(coluna);
+  vol.add(new THREE.Mesh(new THREE.TorusGeometry(0.22, 0.026, 12, 40), M.couro));
+  const cubo = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.08, 0.06, 20), M.preto); cubo.rotation.x = Math.PI / 2; vol.add(cubo);
+  [0, 2.2, 4.0].forEach(a => { const r = box(0.2, 0.03, 0.025, M.preto, Math.cos(a) * 0.11, Math.sin(a) * 0.11, 0); r.rotation.z = a; vol.add(r); });
+  vol.position.set(2.82, 2.12, -0.6); vol.rotation.y = Math.PI / 2; vol.rotateX(-0.45);
   tag(vol, 'volante'); int.add(vol);
-  // bancos
+  const coluna = cyl(0.04, 0.05, 0.42, M.preto, 12); coluna.position.set(2.95, 1.98, -0.6); coluna.rotation.z = 1.0; int.add(coluna);
+  [[-0.78, 0.07], [-0.6, 0.07], [-0.42, 0.1]].forEach(([z, w]) => { const pd = box(0.03, 0.12, w, M.cromo, 3.0, 1.42, z); pd.rotation.z = -0.4; int.add(pd); });
+  // bancos com encosto de cabeça, apoio de braço e cinto
   const bancos = new THREE.Group();
   [-0.6, 0.6].forEach(z => {
-    bancos.add(box(0.55, 0.12, 0.55, M.tecido, 2.32, 1.78, z));
-    const enc = box(0.12, 0.75, 0.55, M.tecido, 2.03, 2.2, z); enc.rotation.z = -0.12; bancos.add(enc);
-    bancos.add(box(0.1, 0.2, 0.35, M.tecido, 1.98, 2.68, z));
-    bancos.add(box(0.3, 0.45, 0.3, M.preto, 2.32, 1.5, z));
+    const ped = cyl(0.12, 0.16, 0.32, M.preto, 16); ped.position.set(2.33, 1.43, z); bancos.add(ped);
+    bancos.add(box(0.5, 0.06, 0.5, M.preto, 2.33, 1.6, z));
+    bancos.add(rbox(0.56, 0.14, 0.56, 0.06, M.tecido, 2.34, 1.71, z));
+    const enc = rbox(0.14, 0.72, 0.55, 0.06, M.tecido, 2.05, 2.12, z); enc.rotation.z = -0.14; bancos.add(enc);
+    [-1, 1].forEach(s => { const ab = rbox(0.12, 0.6, 0.08, 0.03, M.tecido, 2.08, 2.1, z + s * 0.27); ab.rotation.z = -0.14; bancos.add(ab); });
+    const cab2 = rbox(0.12, 0.22, 0.32, 0.06, M.tecido, 1.97, 2.62, z); cab2.rotation.z = -0.14; bancos.add(cab2);
+    const fx1 = box(0.01, 0.5, 0.04, M.vermelho, 2.125, 2.12, z); fx1.rotation.z = -0.14; bancos.add(fx1);   // faixa vermelha
+    const br = rbox(0.4, 0.05, 0.07, 0.02, M.tecido, 2.3, 1.95, z + (z < 0 ? 0.33 : -0.33)); bancos.add(br);
+    const cinto = box(0.02, 0.85, 0.05, M.preto, 2.13, 2.15, z + (z < 0 ? -0.2 : 0.2)); cinto.rotation.x = z < 0 ? 0.45 : -0.45; bancos.add(cinto);
   });
   tag(bancos, 'banco'); int.add(bancos);
-  // leito e geladeira
+  // leito com colchão, travesseiro e gavetas; geladeira em gaveta
   const leito = new THREE.Group();
-  leito.add(box(0.7, 0.08, W - 0.12, M.grafite, 1.6, 1.62, 0));
-  leito.add(box(0.66, 0.12, W - 0.16, M.tecido, 1.6, 1.72, 0));
+  leito.add(box(0.72, 0.36, W - 0.12, M.painelMat, 1.6, 1.45, 0));
+  leito.add(rbox(0.7, 0.13, W - 0.16, 0.05, M.colchao, 1.6, 1.7, 0));
+  leito.add(rbox(0.36, 0.1, 0.45, 0.05, M.travesseiro, 1.55, 1.81, -0.85));
+  [-0.75, 0.75].forEach(z => leito.add(box(0.02, 0.24, 0.5, M.preto, 1.965, 1.45, z)));
   tag(leito, 'leito'); int.add(leito);
-  const gel = box(0.55, 0.3, 0.6, M.geladeira, 1.6, 1.43, 0.3); tag(gel, 'geladeira'); int.add(gel);
-  int.add(box(0.02, 0.04, 0.3, M.cromo, 1.88, 1.52, 0.3));
+  const gel = rbox(0.06, 0.3, 0.55, 0.02, M.geladeira, 1.98, 1.45, 0.05); tag(gel, 'geladeira'); int.add(gel);
+  int.add(box(0.02, 0.03, 0.32, M.cromo, 2.02, 1.55, 0.05));
+  const gelCorpo = box(0.6, 0.3, 0.55, M.geladeira, 1.65, 1.45, 0.05); tag(gelCorpo, 'geladeira'); int.add(gelCorpo);
+  // armários superiores (frente e fundo)
+  const arm = new THREE.Group();
+  arm.add(rbox(0.32, 0.22, W - 0.2, 0.03, M.painelMat, 3.08, 3.1, 0));
+  [-0.75, 0, 0.75].forEach(z => arm.add(box(0.01, 0.16, 0.66, M.preto, 2.915, 3.1, z)));
+  arm.add(rbox(0.4, 0.4, W - 0.2, 0.04, M.painelMat, 1.48, 2.98, 0));
+  [-0.6, 0.6].forEach(z => arm.add(box(0.01, 0.3, 1.0, M.preto, 1.68, 2.98, z)));
+  int.add(arm);
+  // console de teto com luzes, claraboia
+  const cons = new THREE.Group();
+  cons.add(rbox(0.55, 0.08, 1.0, 0.03, M.painelMat, 2.55, 3.18, 0));
+  for (let i = 0; i < 3; i++) cons.add(box(0.12, 0.012, 0.16, M.farol, 2.55, 3.135, -0.33 + i * 0.33));
+  cons.add(box(0.5, 0.01, 0.6, M.vidro, 2.05, 3.235, 0));
+  tag(cons, 'console'); int.add(cons);
+  // quebra-sol internos
+  [-0.6, 0.6].forEach(z => { const qs = rbox(0.24, 0.02, 0.5, 0.01, M.forroClaro, 3.15, 2.98, z); qs.rotation.z = 0.5; int.add(qs); });
   // cortinas recolhidas e trilho
   const cort = new THREE.Group();
-  [-1.08, 1.08].forEach(z => cort.add(box(0.12, 0.9, 0.18, M.cortina, 3.18, 2.7, z)));
-  cort.add(box(0.03, 0.03, W - 0.2, M.cromo, 3.22, 3.18, 0));
+  [-1.08, 1.08].forEach(z => { for (let k = 0; k < 3; k++) cort.add(box(0.05, 0.9, 0.06, M.cortina, 3.18 - k * 0.03, 2.68, z - Math.sign(z) * k * 0.05)); });
+  cort.add(box(0.03, 0.03, W - 0.2, M.cromo, 3.22, 3.0, 0));
   tag(cort, 'cortina'); int.add(cort);
-  // console de teto
-  const cons = box(0.5, 0.14, 1.6, M.grafite, 2.95, 3.14, 0); tag(cons, 'console'); int.add(cons);
-  for (let i = 0; i < 3; i++) int.add(box(0.02, 0.03, 0.25, M.farol, 2.69, 3.08, -0.5 + i * 0.5));
+  // porta: apoio de braço e alto-falante
+  pivo.add(box(0.5, 0.06, 0.08, M.painelMat, -0.7, 1.95, 0.05));
+  const spk = cyl(0.08, 0.08, 0.02, M.preto, 20); spk.rotation.x = Math.PI / 2; spk.position.set(-0.4, 1.55, 0.03); pivo.add(spk);
 
   return { group: g, porta: pivo, interior: int };
 }
