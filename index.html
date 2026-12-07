@@ -721,6 +721,17 @@ body.mode-cat .cat-head h2{font-size:34px}
 /* rodapé */
 footer{padding-block:6px 20px}
 .legal-foot{margin-top:0;border-top:0}
+
+/* canais em 2 colunas no celular */
+@media (max-width:700px){
+.chan{grid-template-columns:1fr 1fr!important}
+.chan .ch{flex-direction:column;align-items:flex-start;justify-content:space-between;gap:10px;min-height:118px!important;padding:14px}
+.chan .ch b{font-size:clamp(17px,5vw,21px)!important;flex:none}
+.chan .ch .ic{width:40px;height:40px}
+.chan .ch .ch-go{font-size:13px}
+.chan .ch.wz{grid-column:1/-1!important;flex-direction:row;align-items:center;min-height:76px!important}
+.chan .ch.wz b{flex:1}
+}
 </style>
 </head>
 <body>
