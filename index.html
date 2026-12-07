@@ -1,11 +1,16 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
 <title>Mega Truck's Acessórios</title>
+<meta name="description" content="Mega Truck's Acessórios e Guinchos, em Ponta Grossa (PR). Acessórios para caminhão com pedido pelo site e atendimento pelo WhatsApp.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+
 <style>
 /* Layout: vitrine com faixa de aviso vermelha/grafite; gaveta lateral para carrinho e pedido; painel do administrador em #admin. */
 :root{
-  --accent:#c8181e; --accent-hi:#e8454a; --accent-ink:#ffffff;
+  --accent:#c8181e; --accent-hi:#f05a5f; --accent-ink:#ffffff;
   --ink:#1d1d1b; --ink-2:#2a2a29; --ink-line:#3d3c3a; --ink-fg:#ececea; --ink-muted:#a8a7a3;
   --bg:#161615; --surface:#1f1f1d; --fg:#ececea; --muted:#a8a7a3; --line:#3a3938; --ok:#4cc27a; --warn:#f2a63a; --wa:#1fa855; color-scheme:dark;
   --f-display:'Barlow Condensed','Arial Narrow',Impact,sans-serif;
@@ -286,7 +291,7 @@ footer{background:#111110}
 .steps li{display:flex;gap:18px;padding:16px 0 16px 26px;position:relative}
 .steps li::before{content:"";position:absolute;left:-7px;top:30px;width:12px;height:12px;border-radius:50%;background:var(--accent)}
 .steps b{font-family:var(--f-display);font-size:54px;line-height:.9;color:transparent;-webkit-text-stroke:1.5px var(--ink-muted)}
-.steps h3{margin:0 0 4px;font-family:var(--f-display);font-size:28px;text-transform:uppercase;font-weight:800}
+.steps h3,.steps .st{margin:0 0 4px;font-family:var(--f-display);font-size:28px;text-transform:uppercase;font-weight:800}
 .steps p{margin:0;color:var(--ink-muted)}
 .band{background:var(--accent);color:#fff}
 .bandin{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-block:24px}
@@ -311,7 +316,7 @@ footer{background:#111110}
 .h2l h1{font-size:clamp(38px,11.5vw,64px);margin:14px 0 20px}
 .hsearch{max-width:100%;width:100%}.hsearch input{padding:14px 12px;font-size:16px}
 .stats{gap:28px}
-.steps b{font-size:42px}.steps h3{font-size:24px}.steps li{gap:14px;padding-left:20px}
+.steps b{font-size:42px}.steps h3,.steps .st{font-size:24px}.steps li{gap:14px;padding-left:20px}
 .bandin{padding-block:20px}.bandin .wa{width:100%;justify-content:center}
 .hmain{padding-block:8px}
 footer .wrap{flex-direction:column;align-items:flex-start;gap:12px}
@@ -481,7 +486,42 @@ main{padding-bottom:84px}
 .ch.ig .ic::before{border-radius:50%;inset:-5px}
 @media (min-width:701px){.chan .ch.ig{grid-column:span 2}}
 @media (max-width:700px){.chan .ch.ig{grid-column:1/-1;min-height:170px}.ch.ig .ig-handle{display:inline-block}.ch.ig b{font-size:30px}}
+
+/* acessibilidade */
+.skip{position:absolute;left:12px;top:-60px;z-index:200;background:#fff;color:#1d1d1b;padding:12px 18px;border-radius:8px;font-weight:700;text-decoration:none}
+.skip:focus{top:12px}
+.drawer:not(.on){visibility:hidden;transition:transform .25s ease,visibility 0s .25s}
+/* rodapé legal */
+.legal-foot{border-top:1px solid var(--ink-line);margin-top:18px;padding-top:16px;display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;font-size:14px;color:var(--ink-muted)}
+.legal-foot nav{display:flex;flex-wrap:wrap;gap:8px 18px}
+.legal-foot a,.legal-foot button{color:var(--ink-fg);font-weight:600;background:none;border:0;padding:6px 0;text-decoration:underline;text-underline-offset:3px;font-size:14px;min-height:32px}
+.legal-foot .co{flex-basis:100%;line-height:1.6}
+/* aviso de cookies */
+.ck{position:fixed;left:12px;right:12px;bottom:12px;z-index:90;max-width:560px;background:#fff;color:#1d1d1b;border-radius:14px;padding:18px 20px;box-shadow:0 12px 40px rgba(0,0,0,.45);display:flex;flex-direction:column;gap:12px}
+.ck[hidden]{display:none}
+.ck p{margin:0;font-size:15px;line-height:1.5}
+.ck a{color:#9c1115;font-weight:700}
+.ck .ck-b{display:flex;gap:10px;flex-wrap:wrap}
+.ck button{min-height:46px;padding:0 22px;border-radius:999px;font-weight:700;border:2px solid #1d1d1b;background:#1d1d1b;color:#fff}
+/* páginas legais */
+.lg{border:0;padding:0;width:min(760px,100%);max-height:min(88vh,100%);border-radius:16px;background:var(--surface);color:var(--fg)}
+.lg::backdrop{background:rgba(0,0,0,.65)}
+.lg-h{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 22px;background:var(--surface);border-bottom:1px solid var(--line)}
+.lg-h h2{margin:0;font-size:30px;font-weight:800}
+.lg-h button{min-width:48px;min-height:48px;border-radius:50%;border:1px solid var(--line);background:none;font-size:22px}
+.lg-b{padding:6px 22px 26px;font-size:16px;line-height:1.65}
+.lg-b h3{font-family:var(--f-display);text-transform:uppercase;font-size:22px;margin:22px 0 6px}
+.lg-b p,.lg-b li{color:var(--fg)}.lg-b small{color:var(--muted)}
+.lg-b a{color:var(--accent-hi)}
+.lg-b .del{margin-top:8px;min-height:46px;padding:0 20px;border-radius:999px;border:1px solid var(--accent-hi);background:none;color:var(--fg);font-weight:700}
+.fld-note{font-size:13px;color:var(--muted);margin:10px 0 0;line-height:1.5}
+.fld-note a{color:var(--accent-hi)}
+.chk-r{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:14px}
+.chk-r input{width:20px;height:20px;margin-top:1px;flex:none}
+@media (max-width:700px){.lg{max-height:100%;height:100%;width:100%;max-width:100%;margin:0;border-radius:0}.ck{left:8px;right:8px;bottom:8px}}
 </style>
+</head>
+<body>
 
 <script>
 /* ============================================================
@@ -506,6 +546,7 @@ window.MEGA_CONFIG = { firebase: {
 
 <div class="demobar" id="demoBar" hidden><div class="wrap"><b>Modo demonstração.</b><span>Os produtos e pedidos ficam só neste navegador. Para os clientes verem as suas mudanças, conecte o Firebase (veja o LEIA-ME.md).</span></div></div>
 
+<a class="skip" href="#catalogo">Pular para o catálogo</a>
 <div id="storeView">
 <header class="top">
     <div class="wrap hmain">
@@ -536,9 +577,9 @@ window.MEGA_CONFIG = { firebase: {
         </form>
       </div>
       <ol class="steps">
-        <li><b>01</b><div><h3>Escolha</h3><p>Pesquise pelo nome do produto ou pelo modelo do caminhão.</p></div></li>
-        <li><b>02</b><div><h3>Monte o pedido</h3><p>Adicione ao carrinho e confira os itens.</p></div></li>
-        <li><b>03</b><div><h3>Finalize no WhatsApp</h3><p>Fale com um vendedor e finalize o pedido.</p></div></li>
+        <li><b>01</b><div><h2 class="st">Escolha</h2><p>Pesquise pelo nome do produto ou pelo modelo do caminhão.</p></div></li>
+        <li><b>02</b><div><h2 class="st">Monte o pedido</h2><p>Adicione ao carrinho e confira os itens.</p></div></li>
+        <li><b>03</b><div><h2 class="st">Finalize no WhatsApp</h2><p>Fale com um vendedor e finalize o pedido.</p></div></li>
       </ol>
     </div>
   </section>
@@ -585,17 +626,17 @@ window.MEGA_CONFIG = { firebase: {
 
   <section class="reviews" id="avaliacoes"><div class="wrap">
     <div class="rv-head reveal"><div><div class="eyebrow">Avaliações no Google</div><h2 class="disp">Quem compra, recomenda</h2></div>
-      <div class="rv-score"><svg class="g" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z"/><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z"/><path fill="#FBBC05" d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1a10 10 0 0 0 0 9.2z"/><path fill="#EA4335" d="M12 5.9c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.4L6.4 10c.8-2.3 3-4.1 5.6-4.1z"/></svg><div><b id="rvNum">4,6</b></div><div><span class="stars" aria-label="4,6 de 5 estrelas"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg></span><small>50 avaliações no Google</small></div></div></div>
-    <div class="rv-track" id="rvTrack"></div>
+      <div class="rv-score"><svg class="g" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z"/><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z"/><path fill="#FBBC05" d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1a10 10 0 0 0 0 9.2z"/><path fill="#EA4335" d="M12 5.9c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.4L6.4 10c.8-2.3 3-4.1 5.6-4.1z"/></svg><div><b id="rvNum">4,6</b></div><div><span class="stars" role="img" aria-label="4,6 de 5 estrelas"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg></span><small>50 avaliações no Google</small></div></div></div>
+    <div class="rv-track" id="rvTrack" tabindex="0" role="region" aria-label="Avaliações de clientes"></div>
     <div class="rv-dots" id="rvDots"></div>
     <div class="rv-acts reveal"><a class="pri" href="https://maps.google.com/?cid=8333363620217028150" target="_blank" rel="noopener">Ver todas no Google</a><a href="https://maps.google.com/?cid=8333363620217028150" target="_blank" rel="noopener">Deixe a sua avaliação</a></div>
   </div></section>
 
-  <section class="social" id="social" hidden><div class="wrap"><div class="reveal"><div class="eyebrow">Onde encontrar</div><h2 class="disp sh2">Siga e compre onde preferir</h2><p>Novidades nas redes e compra com entrega pelos marketplaces.</p></div><div class="chan">
+  <section class="social" id="social" hidden><div class="wrap"><div class="reveal"><div class="eyebrow">Onde encontrar</div><h2 class="disp sh2">Siga e compre onde preferir</h2><p>Acompanhe as novidades nas redes ou compre pelos marketplaces.</p></div><div class="chan">
 <a class="ch ig js-ig reveal" target="_blank" rel="noopener" hidden><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></span><b>Instagram</b><span class="ig-handle" id="igHandle">@megatrucks_</span><span>Fotos dos produtos e novidades da loja.</span><span class="ch-go">Seguir</span><svg class="ig-heart" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 20.5S3.5 15 3.5 9.2A4.7 4.7 0 0 1 12 6.8a4.7 4.7 0 0 1 8.5 2.4C20.5 15 12 20.5 12 20.5z"/></svg><svg class="ig-heart" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 20.5S3.5 15 3.5 9.2A4.7 4.7 0 0 1 12 6.8a4.7 4.7 0 0 1 8.5 2.4C20.5 15 12 20.5 12 20.5z"/></svg><svg class="ig-heart" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 20.5S3.5 15 3.5 9.2A4.7 4.7 0 0 1 12 6.8a4.7 4.7 0 0 1 8.5 2.4C20.5 15 12 20.5 12 20.5z"/></svg></a>
-<a class="ch tk js-tk reveal" target="_blank" rel="noopener" hidden><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3c.3 2.3 1.7 3.8 4 4v3.1c-1.5.1-2.8-.4-4-1.2v6.3c0 3.7-3 6-6.2 5.7-3.3-.3-5.4-3.3-4.9-6.4.5-2.8 3.1-4.7 6-4.4v3.2c-1.4-.4-2.8.3-3.1 1.6-.3 1.4.7 2.7 2.1 2.8 1.5.1 2.7-1 2.7-2.5V3z"/></svg></span><b>TikTok</b><span>Vídeos de instalação e lançamentos.</span><span class="ch-go">Assistir</span></a>
-<a class="ch ml js-ml reveal" target="_blank" rel="noopener" hidden><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12.5c3-3.6 6-5 9.5-5s6.5 1.4 9.5 5"/><path d="M7 11l3.2 2.6c.8.6 1.9.6 2.6-.1L15 11.3"/><path d="M5 13.5l4.5 4c.6.5 1.4.5 2 0M8.5 15.7l2.2 1.8M14 14l3 2.6"/></svg></span><b>Mercado Livre</b><span>Compre com entrega para todo o Brasil.</span><span class="ch-go">Ver loja</span></a>
-<a class="ch shp js-sh reveal" target="_blank" rel="noopener" hidden><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M4.5 8h15l-1.2 12.5H5.7z"/><path d="M8.5 8a3.5 3.5 0 0 1 7 0"/><path d="M14 12.2c-.6-.6-1.4-.8-2.1-.8-1 0-1.8.5-1.8 1.3 0 1.8 4.1 1 4.1 3 0 .9-.9 1.5-2.1 1.5-.9 0-1.7-.3-2.3-.9"/></svg></span><b>Shopee</b><span>Ofertas e cupons na nossa loja Shopee.</span><span class="ch-go">Ver loja</span></a>
+<a class="ch tk js-tk reveal" target="_blank" rel="noopener" hidden><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3c.3 2.3 1.7 3.8 4 4v3.1c-1.5.1-2.8-.4-4-1.2v6.3c0 3.7-3 6-6.2 5.7-3.3-.3-5.4-3.3-4.9-6.4.5-2.8 3.1-4.7 6-4.4v3.2c-1.4-.4-2.8.3-3.1 1.6-.3 1.4.7 2.7 2.1 2.8 1.5.1 2.7-1 2.7-2.5V3z"/></svg></span><b>TikTok</b><span>Vídeos da loja e dos produtos.</span><span class="ch-go">Assistir</span></a>
+<a class="ch ml js-ml reveal" target="_blank" rel="noopener" hidden><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12.5c3-3.6 6-5 9.5-5s6.5 1.4 9.5 5"/><path d="M7 11l3.2 2.6c.8.6 1.9.6 2.6-.1L15 11.3"/><path d="M5 13.5l4.5 4c.6.5 1.4.5 2 0M8.5 15.7l2.2 1.8M14 14l3 2.6"/></svg></span><b>Mercado Livre</b><span>Nossa loja no Mercado Livre.</span><span class="ch-go">Ver loja</span></a>
+<a class="ch shp js-sh reveal" target="_blank" rel="noopener" hidden><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M4.5 8h15l-1.2 12.5H5.7z"/><path d="M8.5 8a3.5 3.5 0 0 1 7 0"/><path d="M14 12.2c-.6-.6-1.4-.8-2.1-.8-1 0-1.8.5-1.8 1.3 0 1.8 4.1 1 4.1 3 0 .9-.9 1.5-2.1 1.5-.9 0-1.7-.3-2.3-.9"/></svg></span><b>Shopee</b><span>Nossa loja na Shopee.</span><span class="ch-go">Ver loja</span></a>
 </div></div></section>
 
   <section class="stores" id="lojas">
@@ -605,8 +646,9 @@ window.MEGA_CONFIG = { firebase: {
     </div>
   </section>
 </main>
-<footer><div class="wrap"><span>© 2026 Mega Truck's Acessórios<br>Funcionamento: <span class="js-hours">das 8h às 18h</span></span><span class="fsoc"><a class="js-ig" target="_blank" rel="noopener" hidden>Instagram</a><a class="js-tk" target="_blank" rel="noopener" hidden>TikTok</a><a class="js-ml" target="_blank" rel="noopener" hidden>Mercado Livre</a><a class="js-sh" target="_blank" rel="noopener" hidden>Shopee</a></span><a href="#admin">Área do administrador</a></div></footer>
-<a class="float-wa js-wa" href="https://wa.me/" target="_blank" rel="noopener" aria-label="Chamar no WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 1.9a8.1 8.1 0 1 1-4.2 15l-.3-.2-3 .8.8-2.9-.2-.3A8.1 8.1 0 0 1 12 3.9zM8.6 7.6c-.2 0-.5.1-.7.4-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.8 4.4 3.9 2.2.9 2.6.7 3.1.7.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3l-1.6-.8c-.2-.1-.4-.1-.6.1l-.7.9c-.1.2-.3.2-.5.1-.3-.1-1.1-.4-2-1.2-.7-.7-1.2-1.5-1.4-1.8-.1-.2 0-.4.1-.5l.4-.5c.1-.1.2-.3.2-.4.1-.2 0-.3 0-.4l-.7-1.7c-.2-.4-.4-.4-.6-.4z"/></svg></a>
+<footer><div class="wrap"><span>© 2026 Mega Truck's Acessórios<br>Funcionamento: <span class="js-hours">das 8h às 18h</span></span><span class="fsoc"><a class="js-ig" target="_blank" rel="noopener" hidden>Instagram</a><a class="js-tk" target="_blank" rel="noopener" hidden>TikTok</a><a class="js-ml" target="_blank" rel="noopener" hidden>Mercado Livre</a><a class="js-sh" target="_blank" rel="noopener" hidden>Shopee</a></span><a href="#admin">Área do administrador</a></div><div class="wrap legal-foot"><nav aria-label="Informações legais"><a href="#privacidade">Política de privacidade</a><a href="#termos">Termos de uso</a><a href="#trocas">Trocas, devoluções e reembolso</a><button type="button" id="ckOpen">Cookies e dados no aparelho</button></nav><p class="co" id="coData"></p></div></footer>
+<aside aria-label="Atendimento"><a class="float-wa js-wa" href="https://wa.me/" target="_blank" rel="noopener" aria-label="Chamar no WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 1.9a8.1 8.1 0 1 1-4.2 15l-.3-.2-3 .8.8-2.9-.2-.3A8.1 8.1 0 0 1 12 3.9zM8.6 7.6c-.2 0-.5.1-.7.4-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.8 4.4 3.9 2.2.9 2.6.7 3.1.7.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3l-1.6-.8c-.2-.1-.4-.1-.6.1l-.7.9c-.1.2-.3.2-.5.1-.3-.1-1.1-.4-2-1.2-.7-.7-1.2-1.5-1.4-1.8-.1-.2 0-.4.1-.5l.4-.5c.1-.1.2-.3.2-.4.1-.2 0-.3 0-.4l-.7-1.7c-.2-.4-.4-.4-.6-.4z"/></svg></a></aside>
+
 </div>
 
 <div id="adminView" hidden>
@@ -614,8 +656,11 @@ window.MEGA_CONFIG = { firebase: {
   <div class="wrap adm" id="adminBody"></div>
 </div>
 
+
+<div class="ck" id="ck" role="region" aria-label="Aviso de cookies" hidden><p><b>Este site não usa cookies de propaganda nem de estatística.</b> Guardamos neste aparelho só o seu carrinho e os favoritos, para a loja funcionar. Saiba mais na <a href="#privacidade">Política de privacidade</a>.</p><div class="ck-b"><button type="button" id="ckOk">Entendi</button></div></div>
+<dialog class="lg" id="lg" aria-labelledby="lgT"><div class="lg-h"><h2 class="disp" id="lgT"></h2><button type="button" id="lgX" aria-label="Fechar">✕</button></div><div class="lg-b" id="lgB"></div></dialog>
 <div class="scrim" id="scrim"></div>
-<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dTitle" aria-hidden="true">
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dTitle" aria-hidden="true" inert>
   <div class="dh"><h2 class="disp" id="dTitle">Meu carrinho</h2><button class="x" type="button" id="dClose" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
   <div id="dBody" style="display:flex;flex-direction:column;flex:1;min-height:0"></div>
 </aside>
@@ -719,8 +764,8 @@ var view='cart',doneOrder=null,doneSel=null,sending=false,formErr='';
 var aTab='orders',editing=null,formImages=[],confirmDel='',confirmOrd='',ordFilter='todos';
 try{var c0=JSON.parse(localStorage.getItem('mt-cart')||'{}');Object.keys(c0).forEach(function(k){if(c0[k]>0)cart[k]=Math.min(99,c0[k])})}catch(e){}
 try{favs=JSON.parse(localStorage.getItem('mt-favs')||'[]')}catch(e){favs=[]}
-try{var k0=JSON.parse(localStorage.getItem('mt-cust')||'{}');['name','phone','address','seller'].forEach(function(f){if(typeof k0[f]==='string')cust[f]=k0[f]})}catch(e){}
-function saveLocal(){try{localStorage.setItem('mt-cart',JSON.stringify(cart));localStorage.setItem('mt-favs',JSON.stringify(favs));localStorage.setItem('mt-cust',JSON.stringify({name:cust.name,phone:cust.phone,address:cust.address,seller:cust.seller}))}catch(e){}}
+try{var k0=JSON.parse(localStorage.getItem('mt-cust')||'{}');if(k0.remember){cust.remember=true;['name','phone','seller'].forEach(function(f){if(typeof k0[f]==='string')cust[f]=k0[f]})}}catch(e){}
+function saveLocal(){try{localStorage.setItem('mt-cart',JSON.stringify(cart));localStorage.setItem('mt-favs',JSON.stringify(favs));if(cust.remember)localStorage.setItem('mt-cust',JSON.stringify({remember:true,name:cust.name,phone:cust.phone,seller:cust.seller}));else localStorage.removeItem('mt-cust')}catch(e){}}
 var byId=function(id){for(var i=0;i<products.length;i++)if(products[i].id===id)return products[i];return null};
 var active=function(){return products.filter(function(p){return p.active!==false})};
 var tt;function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('on')},2200)}
@@ -743,7 +788,7 @@ var REVIEWS=[
 ];
 var STAR5='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg>';
 function renderReviews(){var tr=$('rvTrack');if(!tr)return;
-  tr.innerHTML=REVIEWS.map(function(r){return '<article class="rv reveal"><span class="stars" aria-label="5 de 5 estrelas">'+STAR5+'</span><p>'+esc(r.t)+'</p><div class="who"><span class="av" aria-hidden="true">'+esc(r.n.charAt(0))+'</span><div><b>'+esc(r.n)+'</b><small>Avaliação no Google</small></div></div></article>'}).join('');
+  tr.innerHTML=REVIEWS.map(function(r){return '<article class="rv reveal"><span class="stars" role="img" aria-label="5 de 5 estrelas">'+STAR5+'</span><p>'+esc(r.t)+'</p><div class="who"><span class="av" aria-hidden="true">'+esc(r.n.charAt(0))+'</span><div><b>'+esc(r.n)+'</b><small>Avaliação publicada no Google</small></div></div></article>'}).join('');
   var d=$('rvDots');d.innerHTML=REVIEWS.map(function(_,i){return '<button type="button" aria-label="Avaliação '+(i+1)+'"'+(i?'':' aria-current="true"')+'></button>'}).join('');
   var cards=tr.children,cur=0,timer=null,mob=window.matchMedia('(max-width:860px)'),still=window.matchMedia('(prefers-reduced-motion:reduce)');
   function mark(i){cur=i;Array.prototype.forEach.call(d.children,function(b,k){b.setAttribute('aria-current',k===i?'true':'false')})}
@@ -759,6 +804,45 @@ function revealInit(){var els=document.querySelectorAll('.reveal:not(.in)');
   if(!('IntersectionObserver' in window)){Array.prototype.forEach.call(els,function(e){e.classList.add('in')});return}
   if(!revObs)revObs=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');revObs.unobserve(x.target)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
   Array.prototype.forEach.call(els,function(e){if(!e.hidden)revObs.observe(e)})}
+/* ---------- dados da empresa e páginas legais ---------- */
+/* Confira estes dados com o contador da empresa antes de publicar. */
+var EMPRESA={nome:"Mega Truck's Acessórios & Guinchos",razao:"MEGA TRUCK'S LTDA",cnpj:'45.776.321/0001-10',
+  endereco:'PR-151, 1840, Boa Vista, Ponta Grossa (PR), CEP 84072-190',telefone:'(42) 3227-3632',email:'',atualizado:'7 de dezembro de 2026'};
+function contato(){return 'pelo WhatsApp da loja, pelo telefone '+EMPRESA.telefone+(EMPRESA.email?' ou pelo e-mail <a href="mailto:'+EMPRESA.email+'">'+EMPRESA.email+'</a>':'')+', ou pessoalmente no endereço da loja'}
+function coLine(){return esc(EMPRESA.razao)+' · CNPJ '+EMPRESA.cnpj+' · '+esc(EMPRESA.endereco)+' · Telefone '+EMPRESA.telefone+(EMPRESA.email?' · '+esc(EMPRESA.email):'')}
+var LEGAL={
+privacidade:{t:'Política de privacidade',h:function(){return ''+
+'<p><small>Atualizada em '+EMPRESA.atualizado+'.</small></p>'+
+'<p>Esta política explica como a '+esc(EMPRESA.razao)+' (CNPJ '+EMPRESA.cnpj+'), responsável por este site, trata os seus dados pessoais, de acordo com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018).</p>'+
+'<h3>Quais dados coletamos</h3><ul><li><b>No pedido:</b> nome, número de WhatsApp, produtos escolhidos, vendedor escolhido e observações que você escrever.</li><li><b>No seu aparelho:</b> carrinho e favoritos. Nome e WhatsApp ficam guardados só se você marcar "Lembrar meu nome e WhatsApp neste aparelho".</li></ul><p>Não pedimos CPF, endereço nem dados de cartão no site. O pagamento é combinado com a loja.</p>'+
+'<h3>Para que usamos</h3><p>Só para registrar e atender o seu pedido, falar com você pelo WhatsApp sobre ele e cumprir obrigações legais e fiscais. A base legal é a execução do contrato de compra e o cumprimento de obrigação legal (art. 7º, incisos II e V, da LGPD). Não vendemos seus dados e não usamos para propaganda.</p>'+
+'<h3>Com quem compartilhamos</h3><ul><li><b>Google Firebase</b>, que hospeda o site e guarda os pedidos.</li><li><b>WhatsApp (Meta)</b>, quando você envia o pedido por lá.</li><li>Autoridades, quando a lei exigir.</li></ul><p>Esses serviços podem guardar dados em servidores fora do Brasil, com as garantias previstas na LGPD.</p>'+
+'<h3>Cookies e rastreamento</h3><p>Este site não usa cookies de propaganda, Google Analytics, pixel do Facebook nem outras ferramentas de rastreamento. Usamos apenas o armazenamento do navegador, necessário para o carrinho e os favoritos funcionarem.</p>'+
+'<h3>Por quanto tempo guardamos</h3><p>Os pedidos ficam guardados pelo tempo necessário para atendimento, trocas, garantia e obrigações fiscais. Depois disso, são apagados.</p>'+
+'<h3>Seus direitos</h3><p>Você pode pedir a confirmação de que tratamos seus dados, acesso, correção, exclusão, informação sobre compartilhamento e revogação de consentimento (art. 18 da LGPD). Faça o pedido '+contato()+'. Respondemos em até 15 dias. Você também pode reclamar à Autoridade Nacional de Proteção de Dados (ANPD), em <a href="https://www.gov.br/anpd" target="_blank" rel="noopener">gov.br/anpd</a>.</p>'+
+'<h3>Apagar os dados deste aparelho</h3><p>Apaga na hora o carrinho, os favoritos e o nome e WhatsApp lembrados neste navegador.</p><button type="button" class="del" id="delLocal">Apagar dados deste aparelho</button>'+
+'<h3>Responsável e contato</h3><p>'+coLine()+'. Para assuntos de privacidade, fale conosco '+contato()+'.</p>'}},
+termos:{t:'Termos de uso',h:function(){return ''+
+'<p><small>Atualizados em '+EMPRESA.atualizado+'.</small></p>'+
+'<p>Este site é da '+esc(EMPRESA.razao)+', CNPJ '+EMPRESA.cnpj+', '+esc(EMPRESA.endereco)+'. Ao usar o site, você concorda com estes termos.</p>'+
+'<h3>Como funciona o pedido</h3><p>Pelo site você monta um pedido e envia para a loja pelo WhatsApp. O pedido só é confirmado depois que um vendedor confirma disponibilidade, preço final, forma de pagamento e retirada ou entrega. Não há pagamento online no site.</p>'+
+'<h3>Preços e estoque</h3><p>Preços e disponibilidade podem mudar sem aviso e são confirmados no atendimento. Se houver erro evidente de preço no site, a loja avisa antes de fechar a venda. Fotos são ilustrativas: confira com o vendedor se a peça serve no seu veículo.</p>'+
+'<h3>Uso do site</h3><p>Não é permitido usar o site para fins ilegais, enviar pedidos falsos ou tentar acessar áreas restritas. Textos, logotipo e fotos da loja pertencem à '+esc(EMPRESA.razao)+' ou a seus fornecedores e não podem ser copiados sem autorização. Marcas de fabricantes e de outras empresas citadas pertencem aos seus donos.</p>'+
+'<h3>Avaliações</h3><p>As avaliações mostradas foram publicadas por clientes no Google e são reproduzidas como aparecem lá. Você pode ver todas no perfil da loja no Google.</p>'+
+'<h3>Direitos do consumidor</h3><p>Estes termos não limitam os seus direitos pelo Código de Defesa do Consumidor (Lei nº 8.078/1990). Veja também a política de <a href="#trocas">Trocas, devoluções e reembolso</a> e a <a href="#privacidade">Política de privacidade</a>.</p>'+
+'<h3>Lei e foro</h3><p>Valem as leis brasileiras. Fica eleito o foro do domicílio do consumidor.</p>'+
+'<h3>Contato</h3><p>'+coLine()+'.</p>'}},
+trocas:{t:'Trocas, devoluções e reembolso',h:function(){return ''+
+'<p><small>Atualizada em '+EMPRESA.atualizado+'.</small></p>'+
+'<h3>Arrependimento (compras com entrega)</h3><p>Se você comprou sem vir à loja e recebeu o produto em casa, pode desistir em até 7 dias corridos a partir do recebimento, sem precisar explicar o motivo (art. 49 do Código de Defesa do Consumidor). Devolvemos todo o valor pago, incluindo o frete, pelo mesmo meio de pagamento ou por Pix, assim que recebermos o produto de volta. Para pedir, fale conosco '+contato()+'.</p>'+
+'<h3>Produto com defeito</h3><p>Você pode reclamar de defeito em até 90 dias depois de receber produtos duráveis (como peças e acessórios) e em até 30 dias para produtos não duráveis (art. 26 do CDC). Se o defeito não for resolvido em até 30 dias, você escolhe entre trocar o produto, receber o dinheiro de volta ou ter abatimento no preço (art. 18 do CDC). A garantia do fabricante, quando houver, vale além desses prazos.</p>'+
+'<h3>Troca por outro motivo</h3><p>Para compras feitas na loja física, a troca por tamanho, modelo ou preferência não é obrigatória por lei, mas pode ser combinada com o vendedor no momento da compra. Para facilitar, guarde a nota e a embalagem e não instale a peça antes de conferir se ela serve no seu veículo.</p>'+
+'<h3>Como devolver</h3><ol><li>Fale com a loja '+contato()+', informando o código do pedido.</li><li>Traga o produto à loja ou combine o envio.</li><li>Depois de conferir o produto, a loja faz a troca ou o reembolso.</li></ol>'+
+'<h3>Contato</h3><p>'+coLine()+'.</p>'}}};
+function openLegal(k){var d=$('lg'),L=LEGAL[k];if(!d||!L)return;$('lgT').textContent=L.t;$('lgB').innerHTML=L.h();$('lgB').scrollTop=0;
+  if(!d.open){if(d.showModal)d.showModal();else d.setAttribute('open','')}d.scrollTop=0}
+function closeLegal(){var d=$('lg');if(d&&d.open)d.close()}
+function setCompany(){if($('coData'))$('coData').innerHTML=coLine()}
 function open_(){return settings.open!==false}
 function normPhone(v){var d=String(v||'').replace(/\D/g,'');if(!d)return '';if(d.length<=11)d='55'+d;return d}
 /* Atendentes: a loja e até 3 vendedores (cadastrados em Configurações). */
@@ -856,14 +940,16 @@ function renderDrawer(){
       return '<fieldset style="border:0;padding:0;margin:14px 0 0"><legend class="muted" style="font-size:14px;padding:0">Com quem você quer continuar o atendimento?</legend><div class="opt" style="margin-top:8px">'+
         l.map(function(a){return '<label><input type="radio" name="seller" value="'+esc(a.id)+'"'+(c&&c.id===a.id?' checked':'')+'><span>'+esc(a.name)+'</span></label>'}).join('')+'</div></fieldset>'})()+
     '<label class="fld" for="co">Observações (opcional)<textarea id="co" name="notes">'+esc(cust.notes)+'</textarea></label>'+
+    '<label class="chk-r"><input type="checkbox" name="remember"'+(cust.remember?' checked':'')+'> Lembrar meu nome e WhatsApp neste aparelho</label>'+
+    '<p class="fld-note">Usamos seu nome e WhatsApp só para atender este pedido. Veja como cuidamos dos seus dados na <a href="#privacidade">Política de privacidade</a>.</p>'+
     (formErr?'<p class="err" role="alert">'+esc(formErr)+'</p>':'')+'</form></div>'+
     '<div class="df">'+totals+'<p class="muted" style="font-size:13px;margin:0 0 8px">Ao enviar, abrimos o WhatsApp com o seu pedido pronto. Atendimento '+hoursTxt()+'.</p><button class="go" type="submit" form="coForm"'+(sending||!open_()?' disabled':'')+'>'+(sending?'Enviando...':'Enviar pedido pelo WhatsApp')+'</button><button class="ghost" type="button" data-act="cart">Voltar ao carrinho</button></div>';return}
   b.innerHTML='<div class="db">'+items+'</div><div class="df">'+totals+
   (open_()?'':'<p class="err">A loja não está aceitando pedidos agora.</p>')+
   '<button class="go" type="button" data-act="checkout"'+(open_()?'':' disabled')+'>Continuar</button></div>'}
 var lastFocus=null;
-function openDrawer(){lastFocus=document.activeElement;view='cart';formErr='';renderDrawer();$('drawer').classList.add('on');$('scrim').classList.add('on');$('drawer').setAttribute('aria-hidden','false');setTimeout(function(){$('dClose').focus()},50)}
-function closeDrawer(){$('drawer').classList.remove('on');$('scrim').classList.remove('on');$('drawer').setAttribute('aria-hidden','true');if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+function openDrawer(){lastFocus=document.activeElement;view='cart';formErr='';renderDrawer();$('drawer').classList.add('on');$('scrim').classList.add('on');$('drawer').removeAttribute('inert');$('drawer').setAttribute('aria-hidden','false');setTimeout(function(){$('dClose').focus()},50)}
+function closeDrawer(){$('drawer').classList.remove('on');$('scrim').classList.remove('on');$('drawer').setAttribute('aria-hidden','true');$('drawer').setAttribute('inert','');if(lastFocus&&lastFocus.focus)lastFocus.focus()}
 function drawerOpen(){return $('drawer').classList.contains('on')}
 function change(id,d){var q=(cart[id]||0)+d;if(q<=0)delete cart[id];else cart[id]=Math.min(99,q);saveLocal();badges();renderDrawer()}
 function toggleFav(id){var i=favs.indexOf(id);if(i<0){favs.push(id);toast('Adicionado aos favoritos')}else favs.splice(i,1);saveLocal();badges();renderGrid()}
@@ -968,6 +1054,9 @@ function saveProduct(){
 
 /* ---------- rotas ---------- */
 function route(){
+  var k=location.hash.slice(1);
+  if(LEGAL[k]){openLegal(k);return}
+  closeLegal();
   var admin=location.hash==='#admin';
   $('storeView').hidden=admin;$('adminView').hidden=!admin;
   if(admin){closeDrawer();renderAdmin()}
@@ -1004,9 +1093,20 @@ $('dBody').addEventListener('input',function(e){
   var n=e.target.name;if(n==='name'||n==='phone'||n==='address'||n==='notes'){cust[n]=e.target.value;saveLocal()}});
 $('dBody').addEventListener('change',function(e){
   var n=e.target.name;
-  if(n==='seller'){cust.seller=e.target.value;saveLocal()}});
+  if(n==='seller'){cust.seller=e.target.value;saveLocal()}
+  if(n==='remember'){cust.remember=e.target.checked;saveLocal()}});
 $('dBody').addEventListener('submit',function(e){e.preventDefault();if(e.target.id==='coForm')submitOrder()});
 window.addEventListener('hashchange',route);
+$('lgX').addEventListener('click',closeLegal);
+$('lg').addEventListener('close',function(){if(LEGAL[location.hash.slice(1)])history.replaceState(null,'',location.pathname+location.search)});
+$('lg').addEventListener('click',function(e){if(e.target===this)closeLegal();
+  if(e.target.id==='delLocal'){['mt-cart','mt-favs','mt-cust','mt-ck'].forEach(function(k){try{localStorage.removeItem(k)}catch(x){}});
+    cart={};favs=[];cust.name='';cust.phone='';cust.notes='';cust.remember=false;badges();renderGrid();toast('Dados deste aparelho apagados')}});
+(function(){var c=$('ck');var seen=false;try{seen=localStorage.getItem('mt-ck')==='1'}catch(e){}c.hidden=seen;
+  $('ckOk').addEventListener('click',function(){c.hidden=true;try{localStorage.setItem('mt-ck','1')}catch(e){}});
+  $('ckOpen').addEventListener('click',function(){c.hidden=false;$('ckOk').focus()})})();
+setCompany();
+
 
 var ab=$('adminView');
 ab.addEventListener('submit',function(e){
@@ -1072,3 +1172,5 @@ var useFb=!!(CFG.firebase&&CFG.firebase.apiKey);
   $('grid').innerHTML='<div class="empty"><b>Não foi possível carregar</b>Confira a configuração do Firebase no início do arquivo index.html.</div>'});
 })();
 </script>
+</body>
+</html>
