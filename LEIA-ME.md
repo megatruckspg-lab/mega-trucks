@@ -87,3 +87,12 @@ firebase deploy
 - As páginas legais abrem pelo rodapé e pelos endereços `#privacidade`, `#termos` e `#trocas`. São modelos: peça a um advogado para revisar antes de considerar definitivos.
 - O site não usa Google Analytics nem pixels. Se um dia incluir alguma ferramenta de estatística ou propaganda, será preciso pedir consentimento antes de ativá-la e atualizar a Política de privacidade.
 - Use só fotos de produtos que sejam da loja ou que o fornecedor autorize usar.
+
+## 7. Visualize no seu caminhão (3D)
+
+- Fica na página inicial e no botão "Visualizar no caminhão" de cada produto. Só aparece para produtos com a visualização ativada no painel.
+- No painel, ao editar um produto, use o bloco **Visualize no seu caminhão**: ative, escolha o local de instalação e, se quiser, marque o ponto exato no caminhão, o ângulo e a aproximação. Use "Pré-visualizar" para conferir antes de salvar.
+- Só cadastre locais que vocês confirmaram. O site nunca inventa onde um produto é instalado: sem local cadastrado, o produto não aparece no 3D.
+- O caminhão é feito em código (arquivo `3d/visualizador.js`, função `montarCaminhao`). Para trocar por um modelo realista, é preciso um arquivo `.glb` com cabine interna e a porta do motorista separada; os pontos de instalação dos locais ficam na lista `ZONES` do mesmo arquivo.
+- Modelos 3D de produtos (`.glb`) podem ser colocados na pasta `modelos/` do repositório e informados no painel como `/modelos/nome.glb`. Prefira arquivos comprimidos (gltfpack com Meshopt) e com menos de 2 MB.
+- O Three.js fica dentro do próprio site, na pasta `3d/vendor` (licença MIT), e só é baixado quando o cliente chega na seção 3D.
