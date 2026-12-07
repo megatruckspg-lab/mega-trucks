@@ -454,6 +454,33 @@ main{padding-bottom:84px}
 }
 @media (prefers-reduced-motion:reduce){.ticker .tk-in{animation:none}}
 @media (max-width:700px){.social .soc,.chan{grid-template-columns:1fr 1fr}.ch{min-height:150px;padding:18px}.ch b{font-size:clamp(20px,6vw,26px);overflow-wrap:anywhere}.ch span{display:none}.ticker span{font-size:18px}}
+
+/* Instagram animado */
+.ch.ig{background:linear-gradient(120deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5,#d62976,#fa7e1e);background-size:300% 300%}
+.ch.ig .ic{position:relative;background:rgba(255,255,255,.2)}
+.ch.ig .ic::before{content:"";position:absolute;inset:-4px;border-radius:15px;padding:3px;background:conic-gradient(#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5,#feda75);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.ch.ig::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translateX(-100%)}
+.ig-handle{font-family:var(--f-mono);font-size:13px;background:rgba(0,0,0,.22);border-radius:999px;padding:4px 10px;align-self:flex-start}
+.ig-heart{position:absolute;right:18px;bottom:16px;width:22px;height:22px;color:#fff;opacity:0}
+@media (prefers-reduced-motion:no-preference){
+.ch.ig{animation:igbg 7s ease infinite}
+.ch.ig .ic::before{animation:igspin 3.5s linear infinite}
+.ch.ig .ic svg{animation:igpulse 2.4s ease-in-out infinite}
+.ch.ig::after{animation:igshine 4.5s ease-in-out infinite}
+.ch.ig .ig-heart{animation:igheart 4.5s ease-out infinite}
+.ch.ig .ig-heart:nth-of-type(2){animation-delay:1.5s;right:44px}
+.ch.ig .ig-heart:nth-of-type(3){animation-delay:3s;right:30px}
+}
+@keyframes igbg{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes igspin{to{transform:rotate(360deg)}}
+@keyframes igpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+@keyframes igshine{0%,55%{transform:translateX(-100%)}85%,100%{transform:translateX(100%)}}
+@keyframes igheart{0%{opacity:0;transform:translateY(0) scale(.6)}15%{opacity:1}100%{opacity:0;transform:translateY(-90px) scale(1.2)}}
+
+.ch.ig .ic{border-radius:50%}
+.ch.ig .ic::before{border-radius:50%;inset:-5px}
+@media (min-width:701px){.chan .ch.ig{grid-column:span 2}}
+@media (max-width:700px){.chan .ch.ig{grid-column:1/-1;min-height:170px}.ch.ig .ig-handle{display:inline-block}.ch.ig b{font-size:30px}}
 </style>
 
 <script>
@@ -565,7 +592,7 @@ window.MEGA_CONFIG = { firebase: {
   </div></section>
 
   <section class="social" id="social" hidden><div class="wrap"><div class="reveal"><div class="eyebrow">Onde encontrar</div><h2 class="disp sh2">Siga e compre onde preferir</h2><p>Novidades nas redes e compra com entrega pelos marketplaces.</p></div><div class="chan">
-<a class="ch ig js-ig reveal" target="_blank" rel="noopener" hidden><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></span><b>Instagram</b><span>Fotos dos produtos e novidades da loja.</span><span class="ch-go">Seguir</span></a>
+<a class="ch ig js-ig reveal" target="_blank" rel="noopener" hidden><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></span><b>Instagram</b><span class="ig-handle" id="igHandle">@megatrucks_</span><span>Fotos dos produtos e novidades da loja.</span><span class="ch-go">Seguir</span><svg class="ig-heart" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 20.5S3.5 15 3.5 9.2A4.7 4.7 0 0 1 12 6.8a4.7 4.7 0 0 1 8.5 2.4C20.5 15 12 20.5 12 20.5z"/></svg><svg class="ig-heart" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 20.5S3.5 15 3.5 9.2A4.7 4.7 0 0 1 12 6.8a4.7 4.7 0 0 1 8.5 2.4C20.5 15 12 20.5 12 20.5z"/></svg><svg class="ig-heart" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 20.5S3.5 15 3.5 9.2A4.7 4.7 0 0 1 12 6.8a4.7 4.7 0 0 1 8.5 2.4C20.5 15 12 20.5 12 20.5z"/></svg></a>
 <a class="ch tk js-tk reveal" target="_blank" rel="noopener" hidden><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3c.3 2.3 1.7 3.8 4 4v3.1c-1.5.1-2.8-.4-4-1.2v6.3c0 3.7-3 6-6.2 5.7-3.3-.3-5.4-3.3-4.9-6.4.5-2.8 3.1-4.7 6-4.4v3.2c-1.4-.4-2.8.3-3.1 1.6-.3 1.4.7 2.7 2.1 2.8 1.5.1 2.7-1 2.7-2.5V3z"/></svg></span><b>TikTok</b><span>Vídeos de instalação e lançamentos.</span><span class="ch-go">Assistir</span></a>
 <a class="ch ml js-ml reveal" target="_blank" rel="noopener" hidden><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12.5c3-3.6 6-5 9.5-5s6.5 1.4 9.5 5"/><path d="M7 11l3.2 2.6c.8.6 1.9.6 2.6-.1L15 11.3"/><path d="M5 13.5l4.5 4c.6.5 1.4.5 2 0M8.5 15.7l2.2 1.8M14 14l3 2.6"/></svg></span><b>Mercado Livre</b><span>Compre com entrega para todo o Brasil.</span><span class="ch-go">Ver loja</span></a>
 <a class="ch shp js-sh reveal" target="_blank" rel="noopener" hidden><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M4.5 8h15l-1.2 12.5H5.7z"/><path d="M8.5 8a3.5 3.5 0 0 1 7 0"/><path d="M14 12.2c-.6-.6-1.4-.8-2.1-.8-1 0-1.8.5-1.8 1.3 0 1.8 4.1 1 4.1 3 0 .9-.9 1.5-2.1 1.5-.9 0-1.7-.3-2.3-.9"/></svg></span><b>Shopee</b><span>Ofertas e cupons na nossa loja Shopee.</span><span class="ch-go">Ver loja</span></a>
@@ -706,6 +733,7 @@ function setWa(){var l=waLink('Olá, preciso de um acessório para meu caminhão
   Array.prototype.forEach.call(document.querySelectorAll('.js-hours'),function(e){e.textContent=hoursTxt()});
   var links={ig:socUrl('instagram',settings.instagram||'megatrucks_'),tk:socUrl('tiktok',settings.tiktok),ml:socUrl('ml',settings.mercadolivre),sh:socUrl('shopee',settings.shopee)},any=false;
   Object.keys(links).forEach(function(k){var u=links[k];if(u)any=true;Array.prototype.forEach.call(document.querySelectorAll('.js-'+k),function(a){a.hidden=!u;if(u)a.href=u})});
+  if($('igHandle')){var m=(links.ig||'').match(/instagram\.com\/([^\/?#]+)/i);$('igHandle').textContent=m?'@'+m[1]:'Instagram'}
   if($('social'))$('social').hidden=!any;revealInit()}
 /* ---------- avaliações do Google (texto copiado do perfil da loja no Google Maps) ---------- */
 var REVIEWS=[
