@@ -1219,7 +1219,36 @@ function railBtns(){if(window.fx3dFlow)window.fx3dFlow();if(window.fx3dWatch)win
 var V3D_ZONES=[['banco','Bancos',1],['painel','Painel',1],['volante','Volante',1],['assoalho','Assoalho (tapetes)',1],['cortina','Para-brisa por dentro (cortinas)',1],['geladeira','Geladeira (embaixo do leito)',1],['leito','Leito / cama',1],['teto_int','Teto interno (iluminação interna)',1],
   ['farol','Faróis',0],['grade','Grade frontal',0],['parachoque','Para-choque',0],['teto','Teto (barra de luz, buzina)',0],['aerofolio','Aerofólio',0],['viseira','Viseira / tapa-sol externo',0],['retrovisor','Retrovisores',0],['antena','Antena',0],['vidros','Vidros (insulfilm)',0],['roda_d','Rodas dianteiras (calotas)',0],['roda_t','Rodas traseiras (calotas)',0],['tanque','Tanque de combustível',0],['lateral','Lateral da cabine',0],['traseira','Traseira da cabine',0],['para_lama','Para-lamas',0],['escape','Escapamento',0],['degrau','Degraus',0],['personalizado','Outro ponto (marcar no caminhão)',-1]];
 function zoneInfo(k){for(var i=0;i<V3D_ZONES.length;i++)if(V3D_ZONES[i][0]===k)return V3D_ZONES[i];return null}
-function v3dOk(p){var v=p&&p.v3d;if(!v||!v.on||!v.zone||!zoneInfo(v.zone))return false;if(v.zone==='personalizado'&&!(v.pos&&v.pos.length===3))return false;return true}
+/* local identificado automaticamente pelo nome do produto (a loja pode corrigir no painel) */
+var V3D_AUTO=[
+  [/capa\s*(de\s*)?banco|forro\s*(de\s*)?banco|banco/,'banco'],
+  [/capa\s*(de\s*)?volante|volante/,'volante'],
+  [/capa\s*(de\s*)?painel|tapete\s*(de\s*)?painel|painel/,'painel'],
+  [/geladeira|frigobar|refrigerador|caixa\s*termica/,'geladeira'],
+  [/cortina|cortinado|blackout/,'cortina'],
+  [/tapete|carpete|assoalho/,'assoalho'],
+  [/colchao|colchonete|\bcama\b|leito/,'leito'],
+  [/luz\s*interna|luminaria|plafon|iluminacao\s*interna/,'teto_int'],
+  [/insulfilm|pelicula/,'vidros'],
+  [/aerofolio|defletor|spoiler/,'aerofolio'],
+  [/viseira|tapa\s*-?\s*sol/,'viseira'],
+  [/retrovisor/,'retrovisor'],
+  [/antena/,'antena'],
+  [/calota|sobre\s*aro|capa\s*(de\s*)?porca|porca\s*(de\s*)?roda/,'roda_d'],
+  [/adesivo\s*traseiro|faixa\s*traseira|traseira\s*da\s*cabine/,'traseira'],
+  [/para\s*-?\s*lama|paralama|lameiro/,'para_lama'],
+  [/escapamento|ponteira/,'escape'],
+  [/degrau|estribo/,'degrau'],
+  [/para\s*-?\s*choque|parachoque/,'parachoque'],
+  [/\bgrade\b|grelha/,'grade'],
+  [/farol|farois|milha|neblina/,'farol'],
+  [/buzina|barra\s*(de\s*)?led|giroflex|sinalizador|ar\s*condicionado|climatizador/,'teto']];
+function normTxt(t){return String(t||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9 -]/g,' ')}
+function v3dAuto(p){var n=normTxt(p&&p.name);for(var i=0;i<V3D_AUTO.length;i++)if(V3D_AUTO[i][0].test(n))return V3D_AUTO[i][1];
+  var c=normTxt(p&&p.category);if(/buzina/.test(c))return 'teto';if(/geladeira/.test(c))return 'geladeira';if(/cortina/.test(c))return 'cortina';if(/tapete/.test(c))return 'assoalho';return ''}
+/* configuração efetiva: a do painel, se houver; senão a automática */
+function v3dCfg(p){var v=p&&p.v3d;if(v&&(v.zone||v.on===false))return v;var z=v3dAuto(p);return z?Object.assign({},v||{},{on:true,zone:z,inside:!!(zoneInfo(z)||[])[2],auto:true}):(v||{})}
+function v3dOk(p){var v=v3dCfg(p);if(!v||!v.on||!v.zone||!zoneInfo(v.zone))return false;if(v.zone==='personalizado'&&!(v.pos&&v.pos.length===3))return false;return true}
 function v3dInside(v){var z=zoneInfo(v.zone);return z&&z[2]>=0?!!z[2]:!!v.inside}
 var V3={viewer:null,loading:null,cur:null,fs:false,mode:'',pickRes:null,pickCb:null};
 function webglOk(){try{var c=document.createElement('canvas');return !!(window.WebGLRenderingContext&&(c.getContext('webgl2')||c.getContext('webgl')))}catch(e){return false}}
@@ -1250,20 +1279,20 @@ function v3dItems(){return active().filter(v3dOk).sort(posSort)}
 function renderV3dTray(){
   var l=v3dItems(),sec=$('visualizar');if(!sec)return;
   sec.hidden=!l.length;
-  $('v3dTray').innerHTML=l.map(function(p){var im=(p.v3d&&p.v3d.png)||imgs(p)[0];
+  $('v3dTray').innerHTML=l.map(function(p){var im=v3dCfg(p).png||imgs(p)[0];
     return '<button type="button" class="v3d-item" role="listitem" data-v3d-item="'+esc(p.id)+'" aria-pressed="'+(V3.cur===p.id)+'">'+(im?'<img src="'+esc(im)+'" alt="" draggable="false">':'<span class="ph">'+icon(p.category)+'</span>')+'<span>'+esc(p.name)+'</span></button>'}).join('');
   if(l.length&&!V3.io&&'IntersectionObserver' in window){V3.io=new IntersectionObserver(function(en){if(en[0].isIntersecting){v3dLoad();V3.io.disconnect()}},{rootMargin:'400px'});V3.io.observe(sec)}}
 function v3dShowInfo(p){
-  var v=p.v3d||{},z=zoneInfo(v.zone),inside=v3dInside(v);
+  var v=v3dCfg(p),z=zoneInfo(v.zone),inside=v3dInside(v);
   $('v3dInfo').innerHTML='<h3>'+esc(p.name)+'</h3><div class="tagz"><span class="loc">'+esc(z?z[1]:'')+'</span><span>'+(inside?'Aplicação interna':'Aplicação externa')+'</span>'+(p.vehicle?'<span>Compatível: '+esc(p.vehicle)+'</span>':'')+'</div>'+
     (v.howto?'<p>'+esc(v.howto)+'</p>':'')+'<b style="font-size:20px">'+money(p.price)+'</b>'+
     '<button class="add" type="button" data-add="'+esc(p.id)+'"'+(!open_()?' disabled':'')+'>Adicionar ao carrinho</button>'+
-    '<small>'+(v.glb?'Modelo 3D do produto.':'Representação ilustrativa.')+' Confirme a compatibilidade com o vendedor.</small>'}
+    '<small>'+(v.glb?'Modelo 3D do produto.':'Representação ilustrativa.')+(v.auto?' Local identificado pelo nome do produto.':'')+' Confirme a compatibilidade com o vendedor.</small>'}
 function v3dFocus(id){
   var p=byId(id);if(!p||!v3dOk(p))return;V3.cur=id;
   Array.prototype.forEach.call(document.querySelectorAll('.v3d-item'),function(b){b.setAttribute('aria-pressed',b.dataset.v3dItem===id)});
   v3dShowInfo(p);
-  var v=p.v3d;
+  var v=v3dCfg(p);
   v3dLoad().then(function(vw){
     if(!vw){var pt=v.pos&&v.pos.length===3?v.pos:Z2D[v.zone];v3d2d(pt);return}
     Array.prototype.forEach.call(document.querySelectorAll('[data-v3="rot"]'),function(b){b.setAttribute('aria-pressed','false')});
@@ -1534,6 +1563,7 @@ function saveProduct(){
   if(formImages.join('').length+(v3.png||'').length>900000)return pfError('As fotos e a imagem PNG somam mais de 900 KB. Remova alguma ou use imagens menores.');
   var obj={id:editing.id||uid(),name:name,price:price,category:cat,vehicle:$('pfVeh').value.trim(),desc:$('pfDesc').value.trim(),image:formImages[0]||'',images:formImages,active:$('pfActive').checked};
   if(oldP!==null)obj.oldPrice=oldP;
+  if(!v3.on&&!v3.zone)obj.v3d={on:false};
   if(v3.on||v3.zone){var vv={on:!!v3.on,zone:v3.zone||'',inside:!!v3dInside(v3)};['pos','normal'].forEach(function(k){if(v3[k]&&v3[k].length===3)vv[k]=v3[k]});['yaw','pitch','dist'].forEach(function(k){if(v3[k]!=null&&isFinite(v3[k]))vv[k]=+v3[k]});if(v3.glb)vv.glb=v3.glb;if(v3.png)vv.png=v3.png;if(v3.howto)vv.howto=v3.howto;obj.v3d=vv}
   obj.pos=editing.pos!=null?editing.pos:(products.reduce(function(m,x){return Math.max(m,x.pos||0)},0)+10);
   $('pfSave').disabled=true;
@@ -1656,7 +1686,7 @@ ab.addEventListener('click',function(e){
   if(t.dataset.tab){aTab=t.dataset.tab;showTab();return}
   var a=t.dataset.a;if(!a)return;
   if(a==='new'){editing={name:'',price:'',category:'',vehicle:'',desc:'',active:true};formImages=[];formV3d={};renderPForm();$('pForm').scrollIntoView({behavior:'smooth',block:'start'})}
-  else if(a==='edit'){var p=byId(t.dataset.id);if(p){editing=Object.assign({},p);formImages=imgs(p).slice();formV3d=JSON.parse(JSON.stringify(p.v3d||{}));renderPForm();$('pForm').scrollIntoView({behavior:'smooth',block:'start'})}}
+  else if(a==='edit'){var p=byId(t.dataset.id);if(p){editing=Object.assign({},p);formImages=imgs(p).slice();formV3d=JSON.parse(JSON.stringify(v3dCfg(p)));renderPForm();$('pForm').scrollIntoView({behavior:'smooth',block:'start'})}}
   else if(a==='cancel'){editing=null;formImages=[];renderPForm()}
   else if(a==='rmimg'){formImages.splice(parseInt(t.dataset.i,10),1);editing=collectForm();renderPForm()}
   else if(a==='mkimg'){var mi=parseInt(t.dataset.i,10),mv=formImages.splice(mi,1)[0];formImages.unshift(mv);editing=collectForm();renderPForm()}
@@ -1669,7 +1699,7 @@ ab.addEventListener('click',function(e){
 var formV3d={};
 function v3dFormHtml(){
   var v=formV3d,z=zoneInfo(v.zone),custom=v.zone==='personalizado',ins=v3dInside(v);
-  return '<fieldset class="fs3d full"><legend>Visualize no seu caminhão</legend><div class="fgrid">'+
+  return '<fieldset class="fs3d full"><legend>Visualize no seu caminhão</legend>'+(v.auto?'<p class="muted" style="font-size:13px;margin:4px 0 0">O site identificou o local pelo nome do produto e já mostra no 3D. Confira; se estiver errado, troque o local ou desmarque "Ativar".</p>':'')+'<div class="fgrid">'+
   '<label class="chk full"><input type="checkbox" id="pv3On"'+(v.on?' checked':'')+'> Ativar visualização interativa</label>'+
   '<label class="f" for="pv3Zone">Local de instalação<select id="pv3Zone"><option value="">Escolha o local</option>'+V3D_ZONES.map(function(x){return '<option value="'+x[0]+'"'+(v.zone===x[0]?' selected':'')+'>'+esc(x[1])+'</option>'}).join('')+'</select></label>'+
   '<label class="f" for="pv3In">Aplicação<select id="pv3In"'+(custom?'':' disabled')+'><option value="0"'+(ins?'':' selected')+'>Externa</option><option value="1"'+(ins?' selected':'')+'>Interna (dentro da cabine)</option></select></label>'+
@@ -1682,7 +1712,7 @@ function v3dFormHtml(){
   '</div></fieldset>'}
 function v3dRead(){
   if(!$('pv3On'))return formV3d;
-  var v=formV3d;v.on=$('pv3On').checked;v.zone=$('pv3Zone').value;
+  var v=formV3d;delete v.auto;v.on=$('pv3On').checked;v.zone=$('pv3Zone').value;
   v.inside=v.zone==='personalizado'?$('pv3In').value==='1':!!(zoneInfo(v.zone)||[])[2];
   var y=$('pv3Yaw').value.trim();v.yaw=y===''?null:Math.round(+y);if(v.yaw!==null&&!isFinite(v.yaw))v.yaw=null;
   v.glb=$('pv3Glb').value.trim();v.howto=$('pv3How').value.trim().slice(0,600);return v}
