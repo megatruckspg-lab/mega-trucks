@@ -1,0 +1,23 @@
+# Publica o site no Firebase Hosting sempre que algo novo entra na branch main.
+# Precisa do segredo FIREBASE_SERVICE_ACCOUNT_MEGA_TRUCKS (veja o LEIA-ME.md).
+name: Publicar no Firebase Hosting
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_MEGA_TRUCKS }}
+          channelId: live
+          projectId: mega-trucks

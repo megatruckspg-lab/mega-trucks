@@ -87,3 +87,15 @@ firebase deploy
 - As páginas legais abrem pelo rodapé e pelos endereços `#privacidade`, `#termos` e `#trocas`. São modelos: peça a um advogado para revisar antes de considerar definitivos.
 - O site não usa Google Analytics nem pixels. Se um dia incluir alguma ferramenta de estatística ou propaganda, será preciso pedir consentimento antes de ativá-la e atualizar a Política de privacidade.
 - Use só fotos de produtos que sejam da loja ou que o fornecedor autorize usar.
+
+## 6. Publicação automática no Firebase Hosting
+
+O site é publicado no Firebase Hosting (https://mega-trucks.web.app) sempre que uma mudança entra na branch `main` do GitHub. Quem faz isso é o arquivo `.github/workflows/firebase-hosting.yml`.
+
+Configuração feita uma única vez:
+1. No Firebase Console, abra **Configurações do projeto → Contas de serviço** e clique em **Gerar nova chave privada**. Um arquivo `.json` é baixado. Não envie esse arquivo para ninguém.
+2. No GitHub, abra o repositório, vá em **Settings → Secrets and variables → Actions → New repository secret**.
+3. Nome: `FIREBASE_SERVICE_ACCOUNT_MEGA_TRUCKS`. Valor: cole todo o conteúdo do arquivo `.json`. Salve.
+4. Na aba **Actions**, abra "Publicar no Firebase Hosting" e clique em **Run workflow** para a primeira publicação.
+
+As regras do Firestore não são publicadas por essa automação. Se mudar o arquivo de regras, cole o conteúdo no Firebase Console (Firestore → Regras).
