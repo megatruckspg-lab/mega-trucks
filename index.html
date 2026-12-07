@@ -524,7 +524,7 @@ main{padding-bottom:84px}
 /* hero com foto */
 .hx{position:relative;background:#0e0e0d;color:#fff;overflow:hidden;isolation:isolate}
 .hx-img{position:absolute;inset:0;z-index:-2;overflow:hidden}
-.hx-img img{width:100%;height:100%;object-fit:cover;object-position:62% 55%;display:block}
+.hx-img img{width:100%;height:100%;object-fit:cover;object-position:60% 50%;display:block}
 .hx::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(14,14,13,.96) 0%,rgba(14,14,13,.85) 34%,rgba(14,14,13,.15) 68%,rgba(14,14,13,0) 100%)}
 .hx::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:40px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 40' preserveAspectRatio='none'%3E%3Cpath d='M0 40V18l30-6 25 9 40-12 30 10 45-14 35 12 30-5 40 9 35-13 45 11 30-8 40 10 25-6 45 12 35-14 40 9 30-7 45 13 30-10 40 8 35-12 45 10 25-5 40 11 30-9 45 12 35-10 40 7 25-4L1200 16V40z' fill='%23161615'/%3E%3C/svg%3E") bottom/100% 100% no-repeat}
 .hx-in{min-height:min(86vh,760px);display:flex;flex-direction:column;justify-content:center;padding-block:70px 110px;max-width:600px}
@@ -535,7 +535,7 @@ main{padding-bottom:84px}
 .btn-x{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 28px;border-radius:4px;font-family:var(--f-display);text-transform:uppercase;font-weight:800;font-size:20px;letter-spacing:.04em;text-decoration:none;border:0;cursor:pointer}
 .btn-x.red{background:var(--accent);color:#fff;box-shadow:0 8px 24px rgba(200,24,30,.45)}
 .btn-x.wa{background:var(--wa);color:#fff}
-.btn-x.ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.6)}
+.btn-x.outline{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.6)}
 .btn-x svg{width:22px;height:22px}
 .hx-search{display:flex;margin-top:22px;max-width:520px;background:#fff;border-radius:6px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.4)}
 .hx-search input{flex:1;min-width:0;border:0;padding:16px;font-size:17px;color:#1d1d1b;background:#fff}
@@ -733,6 +733,11 @@ footer{padding-block:6px 20px}
 .chan .ch.wz b{flex:1}
 }
 @media (max-width:700px){main{padding-bottom:0!important}}
+
+@media (max-width:860px){.hx-img{height:auto;aspect-ratio:5/4;max-height:56svh}.hx-img img{object-position:42% 55%}.hx-in{margin-top:-70px}}
+
+@media (min-width:861px){.hx-img{left:30%}.hx-img::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#0e0e0d 0%,rgba(14,14,13,0) 22%)}
+.hx::before{background:linear-gradient(90deg,rgba(14,14,13,1) 0%,rgba(14,14,13,.92) 30%,rgba(14,14,13,0) 52%)}}
 </style>
 </head>
 <body>
@@ -781,12 +786,12 @@ window.MEGA_CONFIG = { firebase: {
 
 <main id="topo">
   <section class="hx home-only" id="inicio">
-    <div class="hx-img"><img src="hero-caminhao.jpg" alt="Caminhão Scania branco com a pintura da Mega Truck's Acessórios e Guinchos" width="1100" height="1070" fetchpriority="high"></div>
+    <div class="hx-img"><img src="hero-caminhoes.jpg" alt="Dois caminhões brancos estacionados em pátio molhado, com detalhes em vermelho nas bordas" width="1600" height="900" fetchpriority="high"></div>
     <div class="wrap"><div class="hx-in">
       <div class="eyebrow">Ponta Grossa · PR</div>
       <h1 class="disp">Deixe seu caminhão <em>do seu jeito.</em></h1>
       <p>Acessórios e guinchos para caminhão. Escolha pelo site e finalize com um vendedor no WhatsApp.</p>
-      <div class="hx-cta"><button class="btn-x red" type="button" data-go="catalogo">Ver produtos</button><button class="btn-x ghost" type="button" data-go="categorias">Categorias</button></div>
+      <div class="hx-cta"><button class="btn-x red" type="button" data-go="catalogo">Ver produtos</button><button class="btn-x outline" type="button" data-go="categorias">Categorias</button></div>
       <form class="hx-search" id="heroSearch" role="search"><input id="q2" type="search" placeholder="O que você procura?" aria-label="Buscar produto" autocomplete="off"><button type="submit" aria-label="Buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button></form>
       <div class="hx-badges"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Retirada na loja</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Atendimento <b class="js-hours" style="font-weight:600">das 8h às 18h</b></span></div>
     </div></div>
