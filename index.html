@@ -1216,6 +1216,8 @@ function renderHome(){
 function railBtns(){if(window.fx3dFlow)window.fx3dFlow();if(window.fx3dWatch)window.fx3dWatch();var r=$('hlRail');if(!r)return;var l=document.querySelector('[data-rail="-1"]'),n=document.querySelector('[data-rail="1"]');
   l.disabled=r.scrollLeft<8;n.disabled=r.scrollLeft+r.clientWidth>=r.scrollWidth-8}
 /* ---------- Visualize no seu caminhão ---------- */
+/* Desligado por enquanto. Para ligar de novo, troque false por true. */
+var V3D_ATIVO=false;
 var V3D_ZONES=[['banco','Bancos',1],['painel','Painel',1],['volante','Volante',1],['assoalho','Assoalho (tapetes)',1],['cortina','Para-brisa por dentro (cortinas)',1],['geladeira','Geladeira (embaixo do leito)',1],['leito','Leito / cama',1],['teto_int','Teto interno (iluminação interna)',1],
   ['farol','Faróis',0],['grade','Grade frontal',0],['parachoque','Para-choque',0],['teto','Teto (barra de luz, buzina)',0],['aerofolio','Aerofólio',0],['viseira','Viseira / tapa-sol externo',0],['retrovisor','Retrovisores',0],['antena','Antena',0],['vidros','Vidros (insulfilm)',0],['roda_d','Rodas dianteiras (calotas)',0],['roda_t','Rodas traseiras (calotas)',0],['tanque','Tanque de combustível',0],['lateral','Lateral da cabine',0],['traseira','Traseira da cabine',0],['para_lama','Para-lamas',0],['escape','Escapamento',0],['degrau','Degraus',0],['personalizado','Outro ponto (marcar no caminhão)',-1]];
 function zoneInfo(k){for(var i=0;i<V3D_ZONES.length;i++)if(V3D_ZONES[i][0]===k)return V3D_ZONES[i];return null}
@@ -1248,7 +1250,7 @@ function v3dAuto(p){var n=normTxt(p&&p.name);for(var i=0;i<V3D_AUTO.length;i++)i
   var c=normTxt(p&&p.category);if(/buzina/.test(c))return 'teto';if(/geladeira/.test(c))return 'geladeira';if(/cortina/.test(c))return 'cortina';if(/tapete/.test(c))return 'assoalho';return ''}
 /* configuração efetiva: a do painel, se houver; senão a automática */
 function v3dCfg(p){var v=p&&p.v3d;if(v&&(v.zone||v.on===false))return v;var z=v3dAuto(p);return z?Object.assign({},v||{},{on:true,zone:z,inside:!!(zoneInfo(z)||[])[2],auto:true}):(v||{})}
-function v3dOk(p){var v=v3dCfg(p);if(!v||!v.on||!v.zone||!zoneInfo(v.zone))return false;if(v.zone==='personalizado'&&!(v.pos&&v.pos.length===3))return false;return true}
+function v3dOk(p){if(!V3D_ATIVO)return false;var v=v3dCfg(p);if(!v||!v.on||!v.zone||!zoneInfo(v.zone))return false;if(v.zone==='personalizado'&&!(v.pos&&v.pos.length===3))return false;return true}
 function v3dInside(v){var z=zoneInfo(v.zone);return z&&z[2]>=0?!!z[2]:!!v.inside}
 var V3={viewer:null,loading:null,cur:null,fs:false,mode:'',pickRes:null,pickCb:null};
 function webglOk(){try{var c=document.createElement('canvas');return !!(window.WebGLRenderingContext&&(c.getContext('webgl2')||c.getContext('webgl')))}catch(e){return false}}
@@ -1697,7 +1699,7 @@ ab.addEventListener('click',function(e){
     else{confirmDel=t.dataset.id;renderPList()}}});
 /* ---------- painel: campos do "Visualize no seu caminhão" ---------- */
 var formV3d={};
-function v3dFormHtml(){
+function v3dFormHtml(){if(!V3D_ATIVO)return '';
   var v=formV3d,z=zoneInfo(v.zone),custom=v.zone==='personalizado',ins=v3dInside(v);
   return '<fieldset class="fs3d full"><legend>Visualize no seu caminhão</legend>'+(v.auto?'<p class="muted" style="font-size:13px;margin:4px 0 0">O site identificou o local pelo nome do produto e já mostra no 3D. Confira; se estiver errado, troque o local ou desmarque "Ativar".</p>':'')+'<div class="fgrid">'+
   '<label class="chk full"><input type="checkbox" id="pv3On"'+(v.on?' checked':'')+'> Ativar visualização interativa</label>'+
