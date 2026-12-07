@@ -80,3 +80,10 @@ firebase deploy
 - **Pagamento:** não há pagamento online. O cliente escolhe Pix, cartão ou dinheiro, e o pagamento acontece na retirada ou na entrega. O frete é combinado com o cliente pelo WhatsApp.
 - **Aviso de novo pedido:** o painel mostra "(1 novo)" na aba Pedidos, mas não envia notificação para o celular.
 - **Segurança extra:** em Authentication > Configurações, desative o cadastro de novos usuários, se essa opção estiver disponível no seu projeto. As regras já impedem que outras contas leiam pedidos ou alterem produtos.
+
+## 5. Dados legais e privacidade
+
+- Os dados da empresa (razão social, CNPJ, endereço, telefone e e-mail) ficam no objeto `EMPRESA`, no `index.html`. Eles aparecem no rodapé e nas páginas legais. Confira com o contador e preencha o e-mail, se houver.
+- As páginas legais abrem pelo rodapé e pelos endereços `#privacidade`, `#termos` e `#trocas`. São modelos: peça a um advogado para revisar antes de considerar definitivos.
+- O site não usa Google Analytics nem pixels. Se um dia incluir alguma ferramenta de estatística ou propaganda, será preciso pedir consentimento antes de ativá-la e atualizar a Política de privacidade.
+- Use só fotos de produtos que sejam da loja ou que o fornecedor autorize usar.
