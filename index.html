@@ -739,6 +739,90 @@ footer{padding-block:6px 20px}
 @media (min-width:861px){.hx-img{left:max(24%,calc((100% - 1240px)/2 + 300px))}.hx-img img{object-position:62% 62%}.hx-in{min-height:min(78vh,640px);padding-block:56px 80px}.hx-img::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#0e0e0d 0%,rgba(14,14,13,0) 22%)}
 .hx::before{background:linear-gradient(90deg,rgba(14,14,13,1) 0%,rgba(14,14,13,.92) 30%,rgba(14,14,13,0) 52%)}}
 .top .hmain{display:flex!important;align-items:center;justify-content:space-between}.top .hmain .hl{display:none!important}.top .hmain .acts{margin-left:auto;justify-self:end}
+
+/* ===== Visualize no seu caminhão ===== */
+.v3d-sec .sec-h p{margin:8px 0 0;color:var(--muted);max-width:560px}
+.v3d{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 300px;grid-template-rows:auto 1fr;gap:14px;background:radial-gradient(120% 90% at 50% 40%,#2a2b2d 0%,#161615 70%);border:1px solid var(--line);border-radius:18px;padding:14px;min-height:560px}
+.v3d-stage{position:relative;grid-row:1/3;min-height:520px;border-radius:12px;overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,.04),transparent 60%)}
+.v3d-stage canvas{display:block;width:100%;height:100%;position:absolute;inset:0}
+.v3d-stage.over{outline:3px dashed var(--accent-hi);outline-offset:-6px}
+.v3d-hint{position:absolute;left:14px;top:12px;right:14px;z-index:2;display:flex;align-items:center;gap:8px;font-size:14px;color:#dcdbd7;pointer-events:none;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+.v3d-hint::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent-hi);box-shadow:0 0 0 4px rgba(232,52,58,.25);flex:none}
+.v3d-load{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:15px}
+.v3d-tools{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:3;display:flex;gap:6px;flex-wrap:wrap;justify-content:center;background:rgba(20,20,19,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:6px;max-width:calc(100% - 20px)}
+.v3d-tools button{min-height:40px;padding:0 14px;border-radius:999px;border:0;background:transparent;color:#ecebe8;font-weight:700;font-size:13px;white-space:nowrap}
+.v3d-tools button:hover,.v3d-tools button[aria-pressed="true"]{background:var(--accent);color:#fff}
+.v3d-side{display:flex;flex-direction:column;gap:12px;min-width:0}
+.v3d-tray-h{font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.v3d-tray{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-height:300px;overflow:auto;padding-right:2px}
+.v3d-item{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 6px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--fg);font-size:12px;font-weight:600;line-height:1.2;text-align:center;cursor:grab;touch-action:pan-x pan-y;user-select:none;-webkit-user-select:none}
+.v3d-item img,.v3d-item .ph{width:64px;height:64px;object-fit:contain;border-radius:8px;background:#fff;pointer-events:none}
+.v3d-item .ph{display:grid;place-items:center;background:#2a2a2a;color:var(--accent-hi)}
+.v3d-item[aria-pressed="true"]{border-color:var(--accent-hi);background:rgba(232,52,58,.12)}
+.v3d-item:active{cursor:grabbing}
+.v3d-info{border:1px solid var(--line);border-radius:12px;padding:14px;background:rgba(0,0,0,.25);display:flex;flex-direction:column;gap:8px}
+.v3d-info h3{margin:0;font-size:18px;line-height:1.2}
+.v3d-info .tagz{display:flex;gap:6px;flex-wrap:wrap}
+.v3d-info .tagz span{font-size:12px;padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.08);color:#dcdbd7}
+.v3d-info .tagz .loc{background:rgba(232,52,58,.18);color:#ffb3b5}
+.v3d-info p{margin:0;font-size:14px;color:#cfcecb;line-height:1.5}
+.v3d-info small{color:var(--muted);font-size:12px}
+.v3d-info .add{margin-top:4px}
+.v3d-ghost{position:fixed;z-index:400;width:84px;height:84px;border-radius:14px;background:#fff;box-shadow:0 14px 40px rgba(0,0,0,.5),0 0 0 3px var(--accent-hi);pointer-events:none;transform:translate(-50%,-60%) rotate(-6deg);display:grid;place-items:center;overflow:hidden}
+.v3d-ghost img{width:100%;height:100%;object-fit:contain}
+.v3d-close{display:none}
+.v3d-pick{display:none;position:absolute;left:12px;right:12px;top:44px;z-index:4;background:#fff;color:#1d1d1b;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.4;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.v3d-pick b{display:block;margin-bottom:4px}
+.v3d-pick .row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.v3d-pick button{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid #1d1d1b;background:#fff;font-weight:700}
+.v3d-pick button.ok{background:var(--accent);border-color:var(--accent);color:#fff}
+.v3d.picking .v3d-pick{display:block}
+.v3d.picking .v3d-side{display:none}
+.v3d-fs{position:fixed;inset:0;z-index:300;background:rgba(10,10,10,.92);display:flex;padding:max(10px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom))}
+.v3d-fs[hidden]{display:none}
+.v3d-fs .v3d{flex:1;min-height:0}
+.v3d-fs .v3d-close{display:inline-flex;position:absolute;right:20px;top:20px;z-index:5;min-width:46px;min-height:46px;border-radius:50%;border:0;background:#fff;color:#1d1d1b;font-size:22px;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.v3d-fs .v3d-stage{min-height:0}
+.btn-v3d{margin-top:6px;min-height:42px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--fg);font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn-v3d svg{width:18px;height:18px;color:var(--accent-hi)}
+.btn-v3d:hover{border-color:var(--accent-hi)}
+.v3d-2d svg{width:100%;height:100%}
+.v3d-2d .hs{fill:var(--accent);stroke:#fff;stroke-width:3}
+@media (prefers-reduced-motion:no-preference){.v3d-2d .hs{animation:hsp 1.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}}
+@keyframes hsp{50%{transform:scale(1.4)}}
+@media (max-width:860px){
+.v3d{grid-template-columns:1fr;grid-template-rows:auto auto;padding:10px;min-height:0;border-radius:14px}
+.v3d-stage{grid-row:auto;min-height:0;height:62vh;max-height:520px}
+.v3d-tray{display:flex;grid-template-columns:none;overflow-x:auto;overflow-y:hidden;max-height:none;padding-bottom:4px;scroll-snap-type:x proximity}
+.v3d-item{flex:0 0 96px;scroll-snap-align:start}
+.v3d-tools{bottom:8px;gap:2px;padding:4px}
+.v3d-tools button{min-height:38px;padding:0 10px;font-size:12px}
+.v3d-fs{padding:0}
+.v3d-fs .v3d{border-radius:0;border:0;overflow:auto}
+.v3d-fs .v3d-stage{height:64vh;max-height:none}
+.v3d-fs .v3d-close{right:12px;top:12px}
+}
+.fs3d{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:6px 0 0}
+.fs3d legend{padding:0 6px;font-weight:700}
+.fs3d .fgrid{margin-top:6px}
+.fs3d .pngp{width:72px;height:72px;object-fit:contain;background:repeating-conic-gradient(#ddd 0 25%,#fff 0 50%) 0 0/14px 14px;border-radius:8px;border:1px solid var(--line)}
+
+.v3d-load[hidden]{display:none}
+.v3d-item .ph svg{width:40px;height:40px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.v3d-tools{width:max-content}
+.v3d-fs .v3d{padding-top:64px}
+.v3d-fs .v3d-close{top:10px;right:10px}
+.v3d-fs .v3d::before{content:"Visualize no seu caminhão";position:absolute;left:18px;top:20px;font-family:var(--f-display);text-transform:uppercase;font-weight:800;font-size:22px;color:#fff}
+@media (max-width:860px){.v3d-fs .v3d{padding-top:60px}.v3d-tools{width:auto;left:8px;right:8px;transform:none;justify-content:center}}
+
+@media (max-width:860px){
+.v3d-stage{height:min(54vh,460px)}
+.v3d-fs .v3d-stage{height:min(54vh,460px)}
+.v3d-side{gap:8px}.v3d-tray-h{order:1}.v3d-tray{order:2}.v3d-info{order:3}
+.v3d-tools{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none;border-radius:14px}
+.v3d-tools::-webkit-scrollbar{display:none}
+.v3d-hint{font-size:12.5px}
+}
 </style>
 </head>
 <body>
@@ -818,6 +902,30 @@ window.MEGA_CONFIG = { firebase: {
     <div class="see-all"><button class="btn-x red" type="button" data-go="catalogo">Ver todos os produtos</button></div>
   </div></section>
 
+
+  <section class="sec home-only v3d-sec" id="visualizar" hidden><div class="wrap">
+    <div class="sec-h reveal"><div><div class="eyebrow">Novo · 3D</div><h2 class="disp">Visualize no seu caminhão</h2><p>Escolha um acessório e veja onde ele é instalado. Gire, aproxime e entre na cabine.</p></div></div>
+    <div id="v3dHome"><div class="v3d" id="v3d">
+      <div class="v3d-stage" id="v3dStage" aria-label="Caminhão em 3D. Arraste para girar, use dois dedos ou a roda do mouse para aproximar.">
+        <div class="v3d-hint">Arraste o acessório até o caminhão e descubra onde ele é instalado.</div>
+        <div class="v3d-load" id="v3dLoad">Carregando o caminhão 3D…</div>
+        <div class="v3d-pick" id="v3dPick"><b>Marque o ponto de instalação</b>Toque no lugar exato do caminhão onde o produto é instalado. Para pontos dentro da cabine, use "Visão interna" antes.<div class="row"><span id="v3dPickInfo" style="flex-basis:100%;font-size:13px;color:#555">Nenhum ponto marcado.</span><button type="button" class="ok" id="v3dPickOk" disabled>Usar este ponto</button><button type="button" id="v3dPickCancel">Cancelar</button></div></div>
+        <div class="v3d-tools" role="toolbar" aria-label="Controles do caminhão 3D">
+          <button type="button" data-v3="rot" aria-pressed="false">Girar</button>
+          <button type="button" data-v3="zoom">Aproximar</button>
+          <button type="button" data-v3="in">Visão interna</button>
+          <button type="button" data-v3="out">Visão externa</button>
+          <button type="button" data-v3="reset">Restaurar visualização</button>
+        </div>
+      </div>
+      <div class="v3d-side">
+        <div class="v3d-info" id="v3dInfo"><h3>Escolha um acessório</h3><p>Arraste um item abaixo até o caminhão ou toque nele.</p></div>
+        <div class="v3d-tray-h">Acessórios</div>
+        <div class="v3d-tray" id="v3dTray" role="list"></div>
+      </div>
+      <button type="button" class="v3d-close" id="v3dClose" aria-label="Fechar visualização">✕</button>
+    </div></div>
+  </div></section>
   <section class="band home-only"><div class="wrap bandin">
     <div class="bandtxt"><strong>Não achou o acessório?</strong><p class="sub">Mande o nome, a foto ou o modelo do caminhão.</p><p class="hours">Funcionamento: <b class="js-hours">das 8h às 18h</b></p></div>
     <a class="wa js-wa" href="https://wa.me/" target="_blank" rel="noopener">Chamar no WhatsApp</a>
@@ -895,6 +1003,7 @@ window.MEGA_CONFIG = { firebase: {
 
 <div class="ck" id="ck" role="region" aria-label="Aviso de cookies" hidden><p><b>Este site não usa cookies de propaganda nem de estatística.</b> Guardamos neste aparelho só o seu carrinho e os favoritos, para a loja funcionar. Saiba mais na <a href="#privacidade">Política de privacidade</a>.</p><div class="ck-b"><button type="button" id="ckOk">Entendi</button></div></div>
 <dialog class="lg" id="lg" aria-labelledby="lgT"><div class="lg-h"><h2 class="disp" id="lgT"></h2><button type="button" id="lgX" aria-label="Fechar">✕</button></div><div class="lg-b" id="lgB"></div></dialog>
+<div class="v3d-fs" id="v3dFs" hidden role="dialog" aria-modal="true" aria-label="Visualize no seu caminhão"></div>
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dTitle" aria-hidden="true" inert>
   <div class="dh"><h2 class="disp" id="dTitle">Meu carrinho</h2><button class="x" type="button" id="dClose" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
@@ -1106,6 +1215,115 @@ function renderHome(){
   $('hlRail').innerHTML=hl.map(cardHtml).join('');$('destaques').hidden=!hl.length;railBtns();revealInit()}
 function railBtns(){if(window.fx3dFlow)window.fx3dFlow();if(window.fx3dWatch)window.fx3dWatch();var r=$('hlRail');if(!r)return;var l=document.querySelector('[data-rail="-1"]'),n=document.querySelector('[data-rail="1"]');
   l.disabled=r.scrollLeft<8;n.disabled=r.scrollLeft+r.clientWidth>=r.scrollWidth-8}
+/* ---------- Visualize no seu caminhão ---------- */
+var V3D_ZONES=[['banco','Bancos',1],['painel','Painel',1],['volante','Volante',1],['assoalho','Assoalho (tapetes)',1],['cortina','Para-brisa por dentro (cortinas)',1],['geladeira','Geladeira (embaixo do leito)',1],['leito','Leito / cama',1],['teto_int','Teto interno (iluminação interna)',1],
+  ['farol','Faróis',0],['grade','Grade frontal',0],['parachoque','Para-choque',0],['teto','Teto (barra de luz, buzina)',0],['aerofolio','Aerofólio',0],['viseira','Viseira / tapa-sol externo',0],['retrovisor','Retrovisores',0],['antena','Antena',0],['vidros','Vidros (insulfilm)',0],['roda_d','Rodas dianteiras (calotas)',0],['roda_t','Rodas traseiras (calotas)',0],['tanque','Tanque de combustível',0],['lateral','Lateral da cabine',0],['traseira','Traseira da cabine',0],['para_lama','Para-lamas',0],['escape','Escapamento',0],['degrau','Degraus',0],['personalizado','Outro ponto (marcar no caminhão)',-1]];
+function zoneInfo(k){for(var i=0;i<V3D_ZONES.length;i++)if(V3D_ZONES[i][0]===k)return V3D_ZONES[i];return null}
+function v3dOk(p){var v=p&&p.v3d;if(!v||!v.on||!v.zone||!zoneInfo(v.zone))return false;if(v.zone==='personalizado'&&!(v.pos&&v.pos.length===3))return false;return true}
+function v3dInside(v){var z=zoneInfo(v.zone);return z&&z[2]>=0?!!z[2]:!!v.inside}
+var V3={viewer:null,loading:null,cur:null,fs:false,mode:'',pickRes:null,pickCb:null};
+function webglOk(){try{var c=document.createElement('canvas');return !!(window.WebGLRenderingContext&&(c.getContext('webgl2')||c.getContext('webgl')))}catch(e){return false}}
+function v3dLoad(){
+  if(V3.loading)return V3.loading;
+  if(!webglOk()){V3.loading=Promise.resolve(null);v3d2d();return V3.loading}
+  V3.loading=import('./3d/visualizador.js').then(function(m){
+    $('v3dLoad').hidden=true;
+    var low=window.matchMedia('(max-width:860px)').matches||(navigator.hardwareConcurrency||8)<=4;
+    V3.viewer=m.createViewer($('v3dStage'),{lowPower:low});
+    var cv=$('v3dStage').querySelector('canvas');if(cv){$('v3dStage').insertBefore(cv,$('v3dStage').firstChild)}
+    return V3.viewer}).catch(function(e){console.error(e);v3d2d();return null});
+  return V3.loading}
+/* alternativa sem 3D: desenho lateral com ponto de instalação */
+var Z2D={banco:[2.3,1.95],painel:[3.12,2.08],volante:[2.86,2.18],assoalho:[2.65,1.32],cortina:[3.28,2.7],geladeira:[1.6,1.45],leito:[1.6,1.82],teto_int:[2.8,3.12],farol:[3.47,1.58],grade:[3.47,1.9],parachoque:[3.52,1.15],teto:[2.95,3.42],aerofolio:[2.2,3.62],viseira:[3.42,3.24],retrovisor:[3.3,2.62],antena:[2.45,3.6],vidros:[2.9,2.72],roda_d:[2.6,.55],roda_t:[-2.25,.55],tanque:[.6,.78],lateral:[2.0,2.3],traseira:[1.18,2.35],para_lama:[-2.25,1.15],escape:[1.05,2.4],degrau:[2.8,.95]};
+function v3d2d(pt){
+  var st=$('v3dStage');$('v3dLoad').hidden=true;st.classList.add('v3d-2d');
+  var X=function(x){return 90+(3.7-x)*100},Y=function(y){return 410-y*100};
+  var hs='';if(pt){hs='<circle class="hs" cx="'+X(pt[0])+'" cy="'+Y(pt[1])+'" r="14"/>'}
+  var svg='<svg viewBox="0 0 900 440" role="img" aria-label="Desenho do caminhão visto de lado'+(pt?', com o ponto de instalação marcado em vermelho':'')+'">'+
+   '<rect x="'+X(3.5)+'" y="'+Y(3.3)+'" width="230" height="215" rx="18" fill="#f2f2f2"/><path d="M'+X(3.45)+' '+Y(3.9)+' L'+X(1.5)+' '+Y(3.9)+' L'+X(3.05)+' '+Y(3.34)+'Z" fill="#e4e4e4"/>'+
+   '<rect x="'+(X(3.36)+4)+'" y="'+Y(3.1)+'" width="92" height="72" rx="6" fill="#2b3541"/>'+
+   '<rect x="'+X(3.6)+'" y="'+Y(1.35)+'" width="40" height="34" fill="#444"/><rect x="'+X(3.4)+'" y="'+Y(1.1)+'" width="760" height="22" fill="#222"/>'+
+   [2.6,-1.6,-2.9].map(function(x){return '<circle cx="'+X(x)+'" cy="'+Y(.55)+'" r="55" fill="#151515"/><circle cx="'+X(x)+'" cy="'+Y(.55)+'" r="30" fill="#cfd3d6"/>'}).join('')+hs+'</svg>';
+  var old=st.querySelector('svg.v2');if(old)old.remove();var d=document.createElement('div');d.innerHTML=svg;var el=d.firstChild;el.classList.add('v2');st.insertBefore(el,st.firstChild);
+  Array.prototype.forEach.call(document.querySelectorAll('[data-v3="rot"],[data-v3="zoom"],[data-v3="in"],[data-v3="out"]'),function(b){b.hidden=true})}
+function v3dItems(){return active().filter(v3dOk).sort(posSort)}
+function renderV3dTray(){
+  var l=v3dItems(),sec=$('visualizar');if(!sec)return;
+  sec.hidden=!l.length;
+  $('v3dTray').innerHTML=l.map(function(p){var im=(p.v3d&&p.v3d.png)||imgs(p)[0];
+    return '<button type="button" class="v3d-item" role="listitem" data-v3d-item="'+esc(p.id)+'" aria-pressed="'+(V3.cur===p.id)+'">'+(im?'<img src="'+esc(im)+'" alt="" draggable="false">':'<span class="ph">'+icon(p.category)+'</span>')+'<span>'+esc(p.name)+'</span></button>'}).join('');
+  if(l.length&&!V3.io&&'IntersectionObserver' in window){V3.io=new IntersectionObserver(function(en){if(en[0].isIntersecting){v3dLoad();V3.io.disconnect()}},{rootMargin:'400px'});V3.io.observe(sec)}}
+function v3dShowInfo(p){
+  var v=p.v3d||{},z=zoneInfo(v.zone),inside=v3dInside(v);
+  $('v3dInfo').innerHTML='<h3>'+esc(p.name)+'</h3><div class="tagz"><span class="loc">'+esc(z?z[1]:'')+'</span><span>'+(inside?'Aplicação interna':'Aplicação externa')+'</span>'+(p.vehicle?'<span>Compatível: '+esc(p.vehicle)+'</span>':'')+'</div>'+
+    (v.howto?'<p>'+esc(v.howto)+'</p>':'')+'<b style="font-size:20px">'+money(p.price)+'</b>'+
+    '<button class="add" type="button" data-add="'+esc(p.id)+'"'+(!open_()?' disabled':'')+'>Adicionar ao carrinho</button>'+
+    '<small>'+(v.glb?'Modelo 3D do produto.':'Representação ilustrativa.')+' Confirme a compatibilidade com o vendedor.</small>'}
+function v3dFocus(id){
+  var p=byId(id);if(!p||!v3dOk(p))return;V3.cur=id;
+  Array.prototype.forEach.call(document.querySelectorAll('.v3d-item'),function(b){b.setAttribute('aria-pressed',b.dataset.v3dItem===id)});
+  v3dShowInfo(p);
+  var v=p.v3d;
+  v3dLoad().then(function(vw){
+    if(!vw){var pt=v.pos&&v.pos.length===3?v.pos:Z2D[v.zone];v3d2d(pt);return}
+    Array.prototype.forEach.call(document.querySelectorAll('[data-v3="rot"]'),function(b){b.setAttribute('aria-pressed','false')});
+    vw.focus({zone:v.zone,inside:v3dInside(v),pos:v.pos||null,normal:v.normal||null,yaw:v.yaw!=null&&v.yaw!==''?+v.yaw:null,pitch:v.pitch!=null&&v.pitch!==''?+v.pitch:null,dist:v.dist?+v.dist:null,img:v.png||imgs(p)[0]||'',glb:v.glb||'',name:p.name})})}
+function v3dFull(on){
+  var fs=$('v3dFs'),el=$('v3d');if(on===V3.fs)return;V3.fs=on;
+  if(on){V3.lastFocus=document.activeElement;fs.appendChild(el);fs.hidden=false;document.body.style.overflow='hidden';setTimeout(function(){$('v3dClose').focus()},50)}
+  else{$('v3dHome').appendChild(el);fs.hidden=true;document.body.style.overflow='';el.classList.remove('picking');if(V3.viewer)V3.viewer.pick(null);if(V3.lastFocus&&V3.lastFocus.focus)V3.lastFocus.focus()}
+  if(V3.viewer)setTimeout(V3.viewer.resize,30)}
+function v3dOpen(id,full){if(full)v3dFull(true);else $('visualizar').scrollIntoView({behavior:'smooth',block:'start'});v3dFocus(id)}
+/* arrastar acessório até o caminhão */
+(function(){
+  var drag=null;
+  function stageHit(x,y){var r=$('v3dStage').getBoundingClientRect();return x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom}
+  document.addEventListener('pointerdown',function(e){
+    var it=e.target.closest&&e.target.closest('[data-v3d-item]');if(!it||e.button>0)return;
+    drag={id:it.dataset.v3dItem,x:e.clientX,y:e.clientY,el:it,on:false,pid:e.pointerId,touch:e.pointerType!=='mouse'}},true);
+  document.addEventListener('pointermove',function(e){
+    if(!drag||e.pointerId!==drag.pid)return;
+    var dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+    if(!drag.on){
+      if(Math.hypot(dx,dy)<9)return;
+      if(drag.touch&&Math.abs(dx)>Math.abs(dy)){drag=null;return}
+      drag.on=true;var g=document.createElement('div');g.className='v3d-ghost';var im=drag.el.querySelector('img');g.innerHTML=im?'<img src="'+im.src+'" alt="">':drag.el.querySelector('.ph').outerHTML;document.body.appendChild(g);drag.g=g;
+      try{drag.el.setPointerCapture(e.pointerId)}catch(x){}
+      v3dLoad()}
+    e.preventDefault();
+    drag.g.style.left=e.clientX+'px';drag.g.style.top=e.clientY+'px';
+    $('v3dStage').classList.toggle('over',stageHit(e.clientX,e.clientY))},{passive:false});
+  function end(e){
+    if(!drag||e.pointerId!==drag.pid)return;var d=drag;drag=null;
+    $('v3dStage').classList.remove('over');
+    if(d.g){d.g.remove();if(e.type==='pointerup'&&stageHit(e.clientX,e.clientY))v3dFocus(d.id);d.el.dataset.dragged='1';setTimeout(function(){delete d.el.dataset.dragged},50)}}
+  document.addEventListener('pointerup',end);document.addEventListener('pointercancel',end);
+  document.addEventListener('touchmove',function(e){if(drag&&drag.on)e.preventDefault()},{passive:false});
+})();
+document.addEventListener('click',function(e){
+  var it=e.target.closest('[data-v3d-item]');if(it){if(!it.dataset.dragged)v3dFocus(it.dataset.v3dItem);return}
+  var b=e.target.closest('[data-v3]');if(!b)return;
+  v3dLoad().then(function(vw){if(!vw)return;var k=b.dataset.v3;
+    if(k==='rot'){vw.toggleRotate().then(function(on){b.setAttribute('aria-pressed',on)})}
+    else if(k==='zoom')vw.zoomIn();else if(k==='in')vw.viewInside();else if(k==='out')vw.viewOutside();
+    else if(k==='reset'){vw.reset();V3.cur=null;$('v3dInfo').innerHTML='<h3>Escolha um acessório</h3><p>Arraste um item até o caminhão ou toque nele.</p>';renderV3dTray()}
+    if(k!=='rot')Array.prototype.forEach.call(document.querySelectorAll('[data-v3="rot"]'),function(x){x.setAttribute('aria-pressed','false')})})});
+$('v3dInfo').addEventListener('click',gridClick);
+$('v3dClose').addEventListener('click',function(){if($('v3d').classList.contains('picking'))v3dPickEnd(false);else v3dFull(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&V3.fs){$('v3dClose').click()}});
+/* painel: marcar ponto no caminhão */
+function v3dPickStart(cur,cb){
+  V3.pickCb=cb;V3.pickRes=null;$('v3dPickOk').disabled=true;$('v3dPickInfo').textContent='Nenhum ponto marcado.';
+  v3dFull(true);$('v3d').classList.add('picking');
+  v3dLoad().then(function(vw){if(!vw){v3dPickEnd(false);toast('Este aparelho não mostra 3D.');return}
+    vw.reset();if(cur&&cur.pos)vw.showPoint(cur);
+    vw.pick(function(r){V3.pickRes=r;$('v3dPickOk').disabled=false;$('v3dPickInfo').textContent='Ponto marcado'+(r.part?' em "'+r.part+'"':'')+(r.inside?' (dentro da cabine)':'')+'. Gire a câmera até o ângulo que o cliente deve ver e toque em "Usar este ponto".'})})}
+function v3dPickEnd(ok){
+  var r=V3.pickRes,cb=V3.pickCb;
+  V3.pickCb=null;V3.pickRes=null;$('v3d').classList.remove('picking');if(V3.viewer)V3.viewer.pick(null);v3dFull(false);
+  if(ok&&r&&cb)cb(r)}
+$('v3dPickOk').addEventListener('click',function(){v3dPickEnd(true)});
+$('v3dPickCancel').addEventListener('click',function(){v3dPickEnd(false)});
 function open_(){return settings.open!==false}
 function normPhone(v){var d=String(v||'').replace(/\D/g,'');if(!d)return '';if(d.length<=11)d='55'+d;return d}
 /* Atendentes: a loja e até 3 vendedores (cadastrados em Configurações). */
@@ -1169,7 +1387,8 @@ function cardHtml(x){
     '<button class="fav" type="button" data-fav="'+esc(x.id)+'" aria-pressed="'+fv+'" aria-label="'+(fv?'Remover dos favoritos':'Favoritar')+'"><svg viewBox="0 0 24 24"><path d="M12 20.5S3.5 15 3.5 9.2A4.7 4.7 0 0 1 12 6.8a4.7 4.7 0 0 1 8.5 2.4C20.5 15 12 20.5 12 20.5z"/></svg></button></div>'+
     '<div class="cb">'+'<h3>'+esc(x.name)+'</h3>'+(x.desc?'<span class="fit">'+esc(x.desc)+'</span>':'')+
     '<div class="price'+(isPromo(x)?' pr':'')+'">'+(isPromo(x)?'<s>'+money(x.oldPrice)+'</s>':'')+'<b>'+money(x.price)+'</b></div>'+
-    '<button class="add" type="button" data-add="'+esc(x.id)+'"'+(!open_()?' disabled':'')+'>Adicionar ao carrinho</button></div></article>'}
+    '<button class="add" type="button" data-add="'+esc(x.id)+'"'+(!open_()?' disabled':'')+'>Adicionar ao carrinho</button>'+
+    (v3dOk(x)?'<button class="btn-v3d" type="button" data-v3d="'+esc(x.id)+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2.8l8 4.6v9.2l-8 4.6-8-4.6V7.4z"/><path d="M4 7.4l8 4.6 8-4.6M12 12v9.2"/></svg>Visualizar no caminhão</button>':'')+'</div></article>'}
 function count(){return Object.keys(cart).reduce(function(a,k){return a+cart[k]},0)}
 function subtotal(){return Object.keys(cart).reduce(function(a,k){var p=byId(k);return a+(p?p.price*cart[k]:0)},0)}
 function badges(){var n=count(),f=favs.length;if($('bnCount')){$('bnCount').hidden=!n;$('bnCount').textContent=n}$('cartCount').hidden=!n;$('cartCount').textContent=n;$('favCount').hidden=!f;$('favCount').textContent=f}
@@ -1293,9 +1512,10 @@ function renderPForm(){
   '<label class="f" for="pfPrice">Preço (R$)<input id="pfPrice" inputmode="decimal" placeholder="0,00" value="'+(p.price!==''&&p.price!=null?esc(String(p.price).replace('.',',')):'')+'"></label>'+
   '<label class="f" for="pfOld">Preço antigo, para promoção (opcional)<input id="pfOld" inputmode="decimal" placeholder="Ex.: 149,90" value="'+(p.oldPrice!==''&&p.oldPrice!=null?esc(String(p.oldPrice).replace('.',',')):'')+'"></label>'+
   '<label class="f" for="pfCat">Categoria<input id="pfCat" list="catList" value="'+esc(p.category)+'"><datalist id="catList">'+cats.map(function(c){return '<option value="'+esc(c)+'">'}).join('')+'</datalist></label>'+
-  '<label class="f" for="pfVeh">Veículo (opcional)<input id="pfVeh" placeholder="Scania, Volvo, Universal..." value="'+esc(p.vehicle)+'"></label>'+
+  '<label class="f" for="pfVeh">Caminhão compatível: marca e modelo (opcional)<input id="pfVeh" placeholder="Scania R 450, Volvo FH, Universal..." value="'+esc(p.vehicle)+'"></label>'+
   '<label class="f full" for="pfDesc">Descrição curta (opcional)<textarea id="pfDesc">'+esc(p.desc)+'</textarea></label>'+
   '<div class="full photorow"><div class="thumbs">'+(formImages.length?formImages.map(function(im,i){return '<div class="pth"><img src="'+esc(im)+'" alt="Foto '+(i+1)+'"><button class="px" type="button" data-a="rmimg" data-i="'+i+'" aria-label="Remover foto '+(i+1)+'">×</button>'+(i===0?'<span class="pc">Principal</span>':'<button class="pk" type="button" data-a="mkimg" data-i="'+i+'">Principal</button>')+'</div>'}).join(''):'<div class="prev" style="display:grid;place-items:center;color:#a9a9af;font-size:13px">Sem foto</div>')+'</div><div><label class="f" for="pfFile">Fotos do produto (até 5)<input id="pfFile" type="file" accept="image/*" multiple></label><p class="muted" style="font-size:13px;margin:6px 0 0">A primeira é a principal. Na loja, o cliente arrasta a foto para o lado para ver as outras.</p></div></div>'+
+  v3dFormHtml()+
   '<label class="chk full"><input type="checkbox" id="pfActive"'+(p.active!==false?' checked':'')+'> Mostrar na loja</label></div>'+
   '<p class="err" id="pfErr" role="alert" hidden></p><div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap"><button class="btn pri" type="submit" id="pfSave">Salvar produto</button><button class="btn" type="button" data-a="cancel">Cancelar</button></div></form>'}
 function fileToData(file){return new Promise(function(res,rej){var fr=new FileReader();fr.onload=function(){var im=new Image();im.onload=function(){var r=Math.min(1,800/Math.max(im.width,im.height));var c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*r));c.height=Math.max(1,Math.round(im.height*r));var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',0.72))};im.onerror=rej;im.src=fr.result};fr.onerror=rej;fr.readAsDataURL(file)})}
@@ -1308,12 +1528,16 @@ function saveProduct(){
   var ov=$('pfOld').value.trim(),oldP=ov===''?null:parsePrice(ov);
   if(ov!==''&&(!isFinite(oldP)||oldP<=price))return pfError('O preço antigo precisa ser maior que o preço atual.');
   var cat=$('pfCat').value.trim();if(!cat)return pfError('Informe a categoria.');
-  if(formImages.join('').length>900000)return pfError('As fotos somam mais de 900 KB. Remova alguma ou use fotos menores.');
+  var v3=v3dRead();
+  if(v3.on&&!v3.zone)return pfError('Escolha o local de instalação para a visualização no caminhão.');
+  if(v3.on&&v3.zone==='personalizado'&&!(v3.pos&&v3.pos.length===3))return pfError('Marque no caminhão o ponto de instalação.');
+  if(formImages.join('').length+(v3.png||'').length>900000)return pfError('As fotos e a imagem PNG somam mais de 900 KB. Remova alguma ou use imagens menores.');
   var obj={id:editing.id||uid(),name:name,price:price,category:cat,vehicle:$('pfVeh').value.trim(),desc:$('pfDesc').value.trim(),image:formImages[0]||'',images:formImages,active:$('pfActive').checked};
   if(oldP!==null)obj.oldPrice=oldP;
+  if(v3.on||v3.zone){var vv={on:!!v3.on,zone:v3.zone||'',inside:!!v3dInside(v3)};['pos','normal'].forEach(function(k){if(v3[k]&&v3[k].length===3)vv[k]=v3[k]});['yaw','pitch','dist'].forEach(function(k){if(v3[k]!=null&&isFinite(v3[k]))vv[k]=+v3[k]});if(v3.glb)vv.glb=v3.glb;if(v3.png)vv.png=v3.png;if(v3.howto)vv.howto=v3.howto;obj.v3d=vv}
   obj.pos=editing.pos!=null?editing.pos:(products.reduce(function(m,x){return Math.max(m,x.pos||0)},0)+10);
   $('pfSave').disabled=true;
-  B.saveProduct(obj).then(function(){editing=null;formImages=[];renderPForm();toast('Produto salvo')}).catch(function(e){console.error(e);$('pfSave').disabled=false;pfError('Não foi possível salvar. Confira se você está logado como administrador.')})}
+  B.saveProduct(obj).then(function(){editing=null;formImages=[];formV3d={};renderPForm();toast('Produto salvo')}).catch(function(e){console.error(e);$('pfSave').disabled=false;pfError('Não foi possível salvar. Confira se você está logado como administrador.')})}
 
 /* ---------- rotas ---------- */
 function route(){
@@ -1339,7 +1563,8 @@ $('favTop').addEventListener('click',function(){st.fav=true;$('favOnly').setAttr
 function gridClick(e){
   var a=e.target.closest('[data-add]');
   if(a){var id=a.dataset.add;cart[id]=Math.min(99,(cart[id]||0)+1);saveLocal();badges();toast('Adicionado ao carrinho');return}
-  var f=e.target.closest('[data-fav]');if(f)toggleFav(f.dataset.fav)}
+  var f=e.target.closest('[data-fav]');if(f){toggleFav(f.dataset.fav);return}
+  var v=e.target.closest('[data-v3d]');if(v)v3dOpen(v.dataset.v3d,true)}
 $('grid').addEventListener('click',gridClick);$('pstrip').addEventListener('click',gridClick);
 $('cartTop').addEventListener('click',openDrawer);
 document.addEventListener('click',function(e){
@@ -1430,8 +1655,8 @@ ab.addEventListener('click',function(e){
   var t=e.target.closest('button');if(!t)return;
   if(t.dataset.tab){aTab=t.dataset.tab;showTab();return}
   var a=t.dataset.a;if(!a)return;
-  if(a==='new'){editing={name:'',price:'',category:'',vehicle:'',desc:'',active:true};formImages=[];renderPForm();$('pForm').scrollIntoView({behavior:'smooth',block:'start'})}
-  else if(a==='edit'){var p=byId(t.dataset.id);if(p){editing=Object.assign({},p);formImages=imgs(p).slice();renderPForm();$('pForm').scrollIntoView({behavior:'smooth',block:'start'})}}
+  if(a==='new'){editing={name:'',price:'',category:'',vehicle:'',desc:'',active:true};formImages=[];formV3d={};renderPForm();$('pForm').scrollIntoView({behavior:'smooth',block:'start'})}
+  else if(a==='edit'){var p=byId(t.dataset.id);if(p){editing=Object.assign({},p);formImages=imgs(p).slice();formV3d=JSON.parse(JSON.stringify(p.v3d||{}));renderPForm();$('pForm').scrollIntoView({behavior:'smooth',block:'start'})}}
   else if(a==='cancel'){editing=null;formImages=[];renderPForm()}
   else if(a==='rmimg'){formImages.splice(parseInt(t.dataset.i,10),1);editing=collectForm();renderPForm()}
   else if(a==='mkimg'){var mi=parseInt(t.dataset.i,10),mv=formImages.splice(mi,1)[0];formImages.unshift(mv);editing=collectForm();renderPForm()}
@@ -1440,8 +1665,42 @@ ab.addEventListener('click',function(e){
   else if(a==='del'){
     if(confirmDel===t.dataset.id){var id=t.dataset.id;confirmDel='';B.deleteProduct(id).then(function(){toast('Produto excluído')}).catch(function(){toast('Não foi possível excluir')})}
     else{confirmDel=t.dataset.id;renderPList()}}});
+/* ---------- painel: campos do "Visualize no seu caminhão" ---------- */
+var formV3d={};
+function v3dFormHtml(){
+  var v=formV3d,z=zoneInfo(v.zone),custom=v.zone==='personalizado',ins=v3dInside(v);
+  return '<fieldset class="fs3d full"><legend>Visualize no seu caminhão</legend><div class="fgrid">'+
+  '<label class="chk full"><input type="checkbox" id="pv3On"'+(v.on?' checked':'')+'> Ativar visualização interativa</label>'+
+  '<label class="f" for="pv3Zone">Local de instalação<select id="pv3Zone"><option value="">Escolha o local</option>'+V3D_ZONES.map(function(x){return '<option value="'+x[0]+'"'+(v.zone===x[0]?' selected':'')+'>'+esc(x[1])+'</option>'}).join('')+'</select></label>'+
+  '<label class="f" for="pv3In">Aplicação<select id="pv3In"'+(custom?'':' disabled')+'><option value="0"'+(ins?'':' selected')+'>Externa</option><option value="1"'+(ins?' selected':'')+'>Interna (dentro da cabine)</option></select></label>'+
+  '<div class="f full">Posição no modelo 3D<span class="muted" style="font-size:13px;display:block;font-weight:400" id="pv3PosTxt">'+(v.pos?'Ponto marcado: '+v.pos.map(function(n){return (+n).toFixed(2)}).join(', '):(custom?'Marque o ponto no caminhão.':'Usando o ponto padrão do local escolhido. Marque no caminhão para ajustar.'))+'</span><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"><button class="btn" type="button" data-a="v3pick">Marcar no caminhão</button>'+(v.pos?'<button class="btn" type="button" data-a="v3clr">Usar ponto padrão</button>':'')+'<button class="btn" type="button" data-a="v3prev"'+(v.zone?'':' disabled')+'>Pré-visualizar</button></div></div>'+
+  '<label class="f" for="pv3Yaw">Ângulo de visualização (graus, opcional)<input id="pv3Yaw" inputmode="numeric" placeholder="Padrão do local" value="'+(v.yaw!=null?esc(String(v.yaw)):'')+'"></label>'+
+  '<label class="f" for="pv3Dist">Aproximação da câmera: <span id="pv3DistV">'+(v.dist?(+v.dist).toFixed(1)+' m':'padrão')+'</span><input id="pv3Dist" type="range" min="0.5" max="12" step="0.1" value="'+(v.dist||4)+'"></label>'+
+  '<label class="f full" for="pv3Glb">Modelo 3D do produto, quando houver (link de arquivo .glb)<input id="pv3Glb" inputmode="url" placeholder="Ex.: /modelos/buzina.glb" value="'+esc(v.glb||'')+'"></label>'+
+  '<div class="f full">Imagem PNG transparente do produto (opcional)<div style="display:flex;gap:10px;align-items:center;margin-top:6px">'+(v.png?'<img class="pngp" src="'+esc(v.png)+'" alt="Imagem PNG do produto"><button class="btn" type="button" data-a="v3png0">Remover</button>':'')+'<input id="pv3Png" type="file" accept="image/png"></div></div>'+
+  '<label class="f full" for="pv3How">Instruções de instalação (opcional)<textarea id="pv3How" placeholder="Ex.: fixação com 4 parafusos no teto, acompanha chicote.">'+esc(v.howto||'')+'</textarea></label>'+
+  '</div></fieldset>'}
+function v3dRead(){
+  if(!$('pv3On'))return formV3d;
+  var v=formV3d;v.on=$('pv3On').checked;v.zone=$('pv3Zone').value;
+  v.inside=v.zone==='personalizado'?$('pv3In').value==='1':!!(zoneInfo(v.zone)||[])[2];
+  var y=$('pv3Yaw').value.trim();v.yaw=y===''?null:Math.round(+y);if(v.yaw!==null&&!isFinite(v.yaw))v.yaw=null;
+  v.glb=$('pv3Glb').value.trim();v.howto=$('pv3How').value.trim().slice(0,600);return v}
+function pngToData(file){return new Promise(function(res,rej){var fr=new FileReader();fr.onload=function(){var im=new Image();im.onload=function(){var r=Math.min(1,360/Math.max(im.width,im.height));var c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*r));c.height=Math.max(1,Math.round(im.height*r));c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/png'))};im.onerror=rej;im.src=fr.result};fr.onerror=rej;fr.readAsDataURL(file)})}
+function v3dRefreshForm(){var cur=collectForm(true);editing=cur;renderPForm()}
+ab.addEventListener('input',function(e){
+  if(e.target.id==='pv3Dist'){formV3d.dist=+(+e.target.value).toFixed(1);$('pv3DistV').textContent=formV3d.dist.toFixed(1)+' m'}});
+ab.addEventListener('change',function(e){
+  if(e.target.id==='pv3Zone'||e.target.id==='pv3On'||e.target.id==='pv3In'){v3dRead();v3dRefreshForm()}
+  else if(e.target.id==='pv3Png'&&e.target.files[0]){pngToData(e.target.files[0]).then(function(d){v3dRead();formV3d.png=d;v3dRefreshForm()}).catch(function(){pfError('Não foi possível ler essa imagem PNG.')})}});
+ab.addEventListener('click',function(e){
+  var t=e.target.closest('button');if(!t||!t.dataset.a)return;var a=t.dataset.a;
+  if(a==='v3pick'){v3dRead();v3dPickStart(formV3d,function(r){formV3d.pos=r.pos;formV3d.normal=r.normal;formV3d.yaw=r.yaw;formV3d.pitch=r.pitch;formV3d.dist=r.dist;if(formV3d.zone==='personalizado')formV3d.inside=r.inside;if(!formV3d.zone)formV3d.zone='personalizado';v3dRefreshForm();toast('Ponto marcado')})}
+  else if(a==='v3clr'){v3dRead();delete formV3d.pos;delete formV3d.normal;formV3d.yaw=null;formV3d.pitch=null;formV3d.dist=null;v3dRefreshForm()}
+  else if(a==='v3png0'){v3dRead();formV3d.png='';v3dRefreshForm()}
+  else if(a==='v3prev'){v3dRead();var v=formV3d;v3dFull(true);v3dLoad().then(function(vw){if(!vw)return;vw.focus({zone:v.zone,inside:v3dInside(v),pos:v.pos||null,normal:v.normal||null,yaw:v.yaw,pitch:v.pitch,dist:v.dist||null,img:v.png||formImages[0]||'',glb:v.glb||'',name:$('pfName').value})})}});
 function collectForm(){
-  return {id:editing&&editing.id,name:$('pfName').value,price:$('pfPrice').value.replace(',','.'),oldPrice:$('pfOld').value.replace(',','.'),category:$('pfCat').value,vehicle:$('pfVeh').value,desc:$('pfDesc').value,active:$('pfActive').checked,pos:editing&&editing.pos}}
+  return {id:editing&&editing.id,name:$('pfName').value,price:$('pfPrice').value.replace(',','.'),oldPrice:$('pfOld').value.replace(',','.'),category:$('pfCat').value,vehicle:$('pfVeh').value,desc:$('pfDesc').value,active:$('pfActive').checked,pos:editing&&editing.pos,v3d:(arguments[0]?formV3d:v3dRead())}}
 ab.addEventListener('change',function(e){
   if(e.target.id==='pfFile'&&e.target.files.length){
     var fs=Array.prototype.slice.call(e.target.files).slice(0,5-formImages.length);
@@ -1455,7 +1714,7 @@ $('logout').addEventListener('click',function(){B.logout()});
 
 /* ---------- início ---------- */
 function onProducts(){
-  cleanCart();renderChips();renderGrid();renderHome();badges();renderReviews();setWa();
+  cleanCart();renderChips();renderGrid();renderHome();renderV3dTray();badges();renderReviews();setWa();
   if(drawerOpen()&&view==='cart')renderDrawer();
   renderPList()}
 function onSettings(){
