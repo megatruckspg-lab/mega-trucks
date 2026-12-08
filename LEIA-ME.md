@@ -100,3 +100,10 @@ firebase deploy
 ## 8. Hospedagem (Cloudflare)
 
 O site fica na Cloudflare (Workers, plano gratuito, permite uso comercial): https://mega.truckss.workers.dev. A cada mudança na branch `main` do GitHub, a Cloudflare publica sozinha. As configurações estão em `wrangler.jsonc`, e os arquivos que não devem ficar públicos estão listados em `.assetsignore`. Produtos, pedidos e login continuam no Firebase.
+
+## 9. Google (busca)
+
+- `robots.txt` libera o site para os buscadores e aponta o `sitemap.xml`.
+- O `index.html` tem título, descrição, imagem de compartilhamento e os dados da loja no formato que o Google lê (schema.org, tipo AutoPartsStore).
+- Se o endereço do site mudar (por exemplo, para um domínio próprio), troque o endereço em `robots.txt`, `sitemap.xml` e no topo do `index.html` (canonical, og:url, og:image e o bloco ld+json).
+- Para o Google Search Console, use a verificação por "Tag HTML": cole a tag no topo do `index.html`, logo abaixo da linha `<meta charset="utf-8">`.
