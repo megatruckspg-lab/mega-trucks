@@ -96,3 +96,7 @@ firebase deploy
 - O caminhão é feito em código (arquivo `3d/visualizador.js`, função `montarCaminhao`). Para trocar por um modelo realista, é preciso um arquivo `.glb` com cabine interna e a porta do motorista separada; os pontos de instalação dos locais ficam na lista `ZONES` do mesmo arquivo.
 - Modelos 3D de produtos (`.glb`) podem ser colocados na pasta `modelos/` do repositório e informados no painel como `/modelos/nome.glb`. Prefira arquivos comprimidos (gltfpack com Meshopt) e com menos de 2 MB.
 - O Three.js fica dentro do próprio site, na pasta `3d/vendor` (licença MIT), e só é baixado quando o cliente chega na seção 3D.
+
+## 8. Hospedagem (Cloudflare)
+
+O site fica na Cloudflare (Workers, plano gratuito, permite uso comercial): https://mega-trucks.megatruckspg.workers.dev. A cada mudança na branch `main` do GitHub, a Cloudflare publica sozinha. As configurações estão em `wrangler.jsonc`, e os arquivos que não devem ficar públicos estão listados em `.assetsignore`. Produtos, pedidos e login continuam no Firebase.
