@@ -840,6 +840,12 @@ footer{padding-block:6px 20px}
 .v3d-tools::-webkit-scrollbar{display:none}
 .v3d-hint{font-size:12.5px}
 }
+
+/* desempenho: menos efeitos pesados */
+.rail{scroll-behavior:smooth;-webkit-overflow-scrolling:touch}
+.rail .card{transform:none!important;box-shadow:none;transition:none}
+.card img{content-visibility:auto}
+@media (hover:none){.cat-t,.chan .ch{--rx:0deg!important}}
 </style>
 </head>
 <body>
@@ -915,7 +921,7 @@ window.MEGA_CONFIG = { firebase: {
 
   <section class="sec home-only" id="destaques"><div class="wrap">
     <div class="sec-h reveal"><div><div class="eyebrow">Destaques</div><h2 class="disp">Mais procurados</h2></div><button class="more" type="button" data-go="catalogo">Ver todos</button></div>
-    <div class="rail-wrap"><button class="rail-btn l" type="button" aria-label="Anterior" data-rail="-1">‹</button><div class="rail flow" id="hlRail" tabindex="0" role="region" aria-label="Produtos em destaque"></div><button class="rail-btn r" type="button" aria-label="Próximo" data-rail="1">›</button></div>
+    <div class="rail-wrap"><button class="rail-btn l" type="button" aria-label="Anterior" data-rail="-1">‹</button><div class="rail" id="hlRail" tabindex="0" role="region" aria-label="Produtos em destaque"></div><button class="rail-btn r" type="button" aria-label="Próximo" data-rail="1">›</button></div>
     <div class="see-all"><button class="btn-x red" type="button" data-go="catalogo">Ver todos os produtos</button></div>
   </div></section>
 
@@ -1100,7 +1106,7 @@ function FirebaseBackend(cfg){
   var V='10.14.1',U='https://www.gstatic.com/firebasejs/'+V+'/';
   return Promise.all([import(U+'firebase-app.js'),import(U+'firebase-firestore.js'),import(U+'firebase-auth.js')]).then(function(m){
     var A=m[0],F=m[1],T=m[2];
-    var app=A.initializeApp(cfg),db=F.getFirestore(app),auth=T.getAuth(app);
+    var app=A.initializeApp(cfg),db;try{db=F.initializeFirestore(app,{localCache:F.persistentLocalCache({tabManager:F.persistentMultipleTabManager()})})}catch(e){db=F.getFirestore(app)}var auth=T.getAuth(app);
     var B={mode:'firebase'};
     function docs(snap){return snap.docs.map(function(d){return Object.assign({id:d.id},d.data())})}
     B.watchProducts=function(cb,err){return F.onSnapshot(F.collection(db,'products'),function(s){cb(docs(s))},err||function(e){console.error(e)})};
@@ -1206,7 +1212,7 @@ function openLegal(k){var d=$('lg'),L=LEGAL[k];if(!d||!L)return;$('lgT').textCon
 function closeLegal(){var d=$('lg');if(d&&d.open)d.close()}
 function setCompany(){if($('coData'))$('coData').innerHTML='© '+new Date().getFullYear()+' '+coLine()}
 /* ---------- página inicial: categorias, marcas, destaques, modo catálogo ---------- */
-function setMode(cat){document.body.classList.toggle('mode-cat',!!cat);
+function setMode(cat){document.body.classList.toggle('mode-cat',!!cat);if(cat&&gridDirty)renderGrid();
   var h=$('bnHome'),c=$('bnCat');if(h&&c){h.setAttribute('aria-current',cat?'false':'page');c.setAttribute('aria-current',cat?'page':'false')}}
 function goCatalog(opts){opts=opts||{};
   if(opts.reset){st.cat='Todas';st.veh='Todos';st.q='';st.fav=false;$('q1').value='';$('q2').value='';$('favOnly').setAttribute('aria-pressed','false')}
@@ -1230,7 +1236,7 @@ function renderHome(){
   br.hidden=!vs.length;
   var hl=act.slice().sort(posSort).slice(0,10);
   $('hlRail').innerHTML=hl.map(cardHtml).join('');$('destaques').hidden=!hl.length;railBtns();revealInit()}
-function railBtns(){if(window.fx3dFlow)window.fx3dFlow();if(window.fx3dWatch)window.fx3dWatch();var r=$('hlRail');if(!r)return;var l=document.querySelector('[data-rail="-1"]'),n=document.querySelector('[data-rail="1"]');
+function railBtns(){if(window.fx3dFlow&&0)window.fx3dFlow();if(window.fx3dWatch)window.fx3dWatch();var r=$('hlRail');if(!r)return;var l=document.querySelector('[data-rail="-1"]'),n=document.querySelector('[data-rail="1"]');
   l.disabled=r.scrollLeft<8;n.disabled=r.scrollLeft+r.clientWidth>=r.scrollWidth-8}
 /* ---------- Visualize no seu caminhão ---------- */
 /* Desligado por enquanto. Para ligar de novo, troque false por true. */
@@ -1424,14 +1430,17 @@ function renderChips(){
   $('veh').innerHTML=vs.map(function(v){return '<option value="'+esc(v)+'"'+(v===st.veh?' selected':'')+'>'+(v==='Todos'?'Todos os veículos':esc(v))+'</option>'}).join('');
   $('veh').hidden=vs.length<3;
   }
+var gridDirty=true;
 function renderGrid(){
-  var r=list();renderPromos();
+  renderPromos();
+  if(!document.body.classList.contains('mode-cat')){gridDirty=true;return}gridDirty=false;
+  var r=list();
   $('resCount').textContent=r.length+(r.length===1?' acessório encontrado':' acessórios encontrados')+(st.q?' para "'+st.q+'"':'');
   if(!r.length){$('grid').innerHTML='<div class="empty"><b>Nenhum acessório encontrado</b>Tente outra busca ou fale com o vendedor pelo <a class="js-wa" href="'+esc(waLink('Olá, preciso de um acessório para meu caminhão.'))+'" target="_blank" rel="noopener">WhatsApp</a>.</div>';return}
   $('grid').innerHTML=r.map(cardHtml).join('')}
 function cardHtml(x){
     var fv=favs.indexOf(x.id)>=0;
-    return '<article class="card"><div class="thumb">'+(function(){var im=imgs(x);return im.length?'<div class="gal">'+im.map(function(u,i){return '<img src="'+esc(u)+'" alt="'+esc(x.name)+(im.length>1?' - foto '+(i+1):'')+'" draggable="false">'}).join('')+'</div>'+(im.length>1?'<div class="dots" aria-hidden="true">'+im.map(function(_,i){return '<i'+(i?'':' class="on"')+'></i>'}).join('')+'</div>':''):icon(x.category)})()+(x.vehicle?'<span class="tag">'+esc(x.vehicle)+'</span>':'')+(isPromo(x)?'<span class="off">-'+Math.round((1-x.price/x.oldPrice)*100)+'%</span>':'')+
+    return '<article class="card"><div class="thumb">'+(function(){var im=imgs(x);return im.length?'<div class="gal">'+im.map(function(u,i){return '<img src="'+esc(u)+'" alt="'+esc(x.name)+(im.length>1?' - foto '+(i+1):'')+'" draggable="false" loading="lazy" decoding="async">'}).join('')+'</div>'+(im.length>1?'<div class="dots" aria-hidden="true">'+im.map(function(_,i){return '<i'+(i?'':' class="on"')+'></i>'}).join('')+'</div>':''):icon(x.category)})()+(x.vehicle?'<span class="tag">'+esc(x.vehicle)+'</span>':'')+(isPromo(x)?'<span class="off">-'+Math.round((1-x.price/x.oldPrice)*100)+'%</span>':'')+
     '<button class="fav" type="button" data-fav="'+esc(x.id)+'" aria-pressed="'+fv+'" aria-label="'+(fv?'Remover dos favoritos':'Favoritar')+'"><svg viewBox="0 0 24 24"><path d="M12 20.5S3.5 15 3.5 9.2A4.7 4.7 0 0 1 12 6.8a4.7 4.7 0 0 1 8.5 2.4C20.5 15 12 20.5 12 20.5z"/></svg></button></div>'+
     '<div class="cb">'+'<h3>'+esc(x.name)+'</h3>'+(x.desc?'<span class="fit">'+esc(x.desc)+'</span>':'')+
     '<div class="price'+(isPromo(x)?' pr':'')+'">'+(isPromo(x)?'<s>'+money(x.oldPrice)+'</s>':'')+'<b>'+money(x.price)+'</b></div>'+
@@ -1547,7 +1556,7 @@ function renderOrders(){
 function renderPList(){
   if(!$('pList'))return;
   var l=sortedProducts();
-  $('pList').innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px"><b>'+l.length+' produto'+(l.length===1?'':'s')+'</b><span class="muted" style="font-size:14px">Use o número ou as setas para mudar a ordem na loja.</span><button class="btn pri" type="button" data-a="new">+ Novo produto</button></div>'+
+  $('pList').innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px"><b>'+l.length+' produto'+(l.length===1?'':'s')+'</b><span class="muted" style="font-size:14px">Use o número ou as setas para mudar a ordem na loja.</span><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="button" data-a="optimg" title="Diminui o peso das fotos já cadastradas para a loja abrir mais rápido">Otimizar fotos</button><button class="btn pri" type="button" data-a="new">+ Novo produto</button></span></div>'+
   (l.length?l.map(function(p,ix){
     return '<div class="prow"><div class="ph">'+(imgs(p)[0]?'<img src="'+esc(imgs(p)[0])+'" alt="">':icon(p.category))+'</div><div><h4>'+esc(p.name)+'</h4><div class="sub">'+money(p.price)+' · '+esc(p.category||'Sem categoria')+'</div>'+(p.active===false?'<span class="pill off">Oculto na loja</span>':'')+'</div>'+
     '<div class="acts2"><input class="pos" type="number" min="1" max="'+l.length+'" data-pos="'+esc(p.id)+'" value="'+(ix+1)+'" aria-label="Posição na loja"><button class="btn" type="button" data-a="up" data-id="'+esc(p.id)+'" aria-label="Subir">↑</button><button class="btn" type="button" data-a="down" data-id="'+esc(p.id)+'" aria-label="Descer">↓</button><button class="btn" type="button" data-a="edit" data-id="'+esc(p.id)+'">Editar</button><button class="btn'+(confirmDel===p.id?' sure':'')+'" type="button" data-a="del" data-id="'+esc(p.id)+'">'+(confirmDel===p.id?'Confirmar exclusão':'Excluir')+'</button></div></div>'}).join(''):'<p class="muted">Nenhum produto ainda. Clique em "Novo produto" para começar.</p>')}
@@ -1566,7 +1575,19 @@ function renderPForm(){
   v3dFormHtml()+
   '<label class="chk full"><input type="checkbox" id="pfActive"'+(p.active!==false?' checked':'')+'> Mostrar na loja</label></div>'+
   '<p class="err" id="pfErr" role="alert" hidden></p><div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap"><button class="btn pri" type="submit" id="pfSave">Salvar produto</button><button class="btn" type="button" data-a="cancel">Cancelar</button></div></form>'}
-function fileToData(file){return new Promise(function(res,rej){var fr=new FileReader();fr.onload=function(){var im=new Image();im.onload=function(){var r=Math.min(1,800/Math.max(im.width,im.height));var c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*r));c.height=Math.max(1,Math.round(im.height*r));var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',0.72))};im.onerror=rej;im.src=fr.result};fr.onerror=rej;fr.readAsDataURL(file)})}
+function smallestData(c){var j=c.toDataURL('image/jpeg',0.68),w=c.toDataURL('image/webp',0.7);return /^data:image\/webp/.test(w)&&w.length<j.length?w:j}
+function shrinkData(u){return new Promise(function(res){if(!/^data:image\//.test(u))return res(u);var im=new Image();im.onload=function(){var r=Math.min(1,640/Math.max(im.width,im.height));var c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*r));c.height=Math.max(1,Math.round(im.height*r));var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);var n=smallestData(c);res(n.length<u.length*0.9?n:u)};im.onerror=function(){res(u)};im.src=u})}
+function optimizePhotos(btn){
+  var l=products.slice(),done=0,saved=0,before=0,after=0;btn.disabled=true;
+  (function next(){
+    if(done>=l.length){btn.disabled=false;btn.textContent='Otimizar fotos';toast('Fotos otimizadas: '+Math.round(before/1024)+' KB → '+Math.round(after/1024)+' KB');return}
+    var p=l[done++],im=imgs(p);btn.textContent='Otimizando '+done+'/'+l.length+'…';
+    if(!im.length){next();return}
+    Promise.all(im.map(shrinkData)).then(function(n){
+      var b=im.join('').length,a=n.join('').length;before+=b;after+=a;
+      if(a<b*0.95){var o=Object.assign({},p);o.images=n;delete o.image;saved++;return B.saveProduct(o)}
+    }).then(next,function(){next()})})()}
+function fileToData(file){return new Promise(function(res,rej){var fr=new FileReader();fr.onload=function(){var im=new Image();im.onload=function(){var r=Math.min(1,640/Math.max(im.width,im.height));var c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*r));c.height=Math.max(1,Math.round(im.height*r));var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);res(smallestData(c))};im.onerror=rej;im.src=fr.result};fr.onerror=rej;fr.readAsDataURL(file)})}
 function parsePrice(v){var n=parseFloat(String(v).trim().replace(/\./g,function(m,o,s){return s.indexOf(',')>-1?'':m}).replace(',','.'));return isFinite(n)?Math.round(n*100)/100:NaN}
 function pfError(m){var e=$('pfErr');e.textContent=m;e.hidden=false}
 function saveProduct(){
@@ -1704,6 +1725,7 @@ ab.addEventListener('click',function(e){
   var t=e.target.closest('button');if(!t)return;
   if(t.dataset.tab){aTab=t.dataset.tab;showTab();return}
   var a=t.dataset.a;if(!a)return;
+  if(a==='optimg'){optimizePhotos(t);return}
   if(a==='new'){editing={name:'',price:'',category:'',vehicle:'',desc:'',active:true};formImages=[];formV3d={};renderPForm();$('pForm').scrollIntoView({behavior:'smooth',block:'start'})}
   else if(a==='edit'){var p=byId(t.dataset.id);if(p){editing=Object.assign({},p);formImages=imgs(p).slice();formV3d=JSON.parse(JSON.stringify(v3dCfg(p)));renderPForm();$('pForm').scrollIntoView({behavior:'smooth',block:'start'})}}
   else if(a==='cancel'){editing=null;formImages=[];renderPForm()}
