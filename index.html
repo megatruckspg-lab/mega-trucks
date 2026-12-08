@@ -1151,7 +1151,7 @@ function revealInit(){var els=document.querySelectorAll('.reveal:not(.in)');
   Array.prototype.forEach.call(els,function(e){if(!e.hidden)revObs.observe(e)})}
 /* ---------- dados da empresa e páginas legais ---------- */
 /* Confira estes dados com o contador da empresa antes de publicar. */
-var EMPRESA={nome:"Mega Truck's Acessórios & Guinchos",razao:"MEGA TRUCK'S LTDA",cnpj:'45.776.321/0001-10',
+var EMPRESA={nome:"Mega Truck's Acessórios & Guinchos",razao:"MEGA TRUCK'S LTDA",cnpj:'37.969.440/0001-61',
   endereco:'PR-151, 1840, Boa Vista, Ponta Grossa (PR), CEP 84072-190',telefone:'(42) 3227-3632',email:'megatruckspg@gmail.com',atualizado:'7 de dezembro de 2026'};
 function contato(){return 'pelo WhatsApp da loja, pelo telefone '+EMPRESA.telefone+(EMPRESA.email?' ou pelo e-mail <a href="mailto:'+EMPRESA.email+'">'+EMPRESA.email+'</a>':'')+', ou pessoalmente no endereço da loja'}
 function coLine(){return esc(EMPRESA.razao)+' · CNPJ '+EMPRESA.cnpj+' · '+esc(EMPRESA.endereco)+' · Telefone '+EMPRESA.telefone+(EMPRESA.email?' · '+esc(EMPRESA.email):'')}
