@@ -99,4 +99,4 @@ firebase deploy
 
 ## 8. Hospedagem (Cloudflare)
 
-O site fica na Cloudflare (Workers, plano gratuito, permite uso comercial): https://mega-trucks.megatruckspg.workers.dev. A cada mudança na branch `main` do GitHub, a Cloudflare publica sozinha. As configurações estão em `wrangler.jsonc`, e os arquivos que não devem ficar públicos estão listados em `.assetsignore`. Produtos, pedidos e login continuam no Firebase.
+O site fica na Cloudflare (Workers, plano gratuito, permite uso comercial): https://loja.megatrucks.workers.dev. A cada mudança na branch `main` do GitHub, a Cloudflare publica sozinha. As configurações estão em `wrangler.jsonc`, e os arquivos que não devem ficar públicos estão listados em `.assetsignore`. Produtos, pedidos e login continuam no Firebase.
