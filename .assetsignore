@@ -1,0 +1,14 @@
+# Arquivos do repositório que não devem ficar públicos no site
+.git
+.github
+.gitignore
+.assetsignore
+wrangler.jsonc
+node_modules
+LEIA-ME.md
+firebase.json
+.firebaserc
+*.rules
+modelos/LEIA.txt
+_teste.html
+v3d-test.html
