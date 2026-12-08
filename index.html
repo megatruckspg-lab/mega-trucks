@@ -843,7 +843,17 @@ footer{padding-block:6px 20px}
 
 /* desempenho: menos efeitos pesados */
 .rail{scroll-behavior:smooth;-webkit-overflow-scrolling:touch}
-.rail .card{transform:none!important;box-shadow:none;transition:none}
+.rail .card{transition:none}
+/* carrossel 3D animado pelo próprio navegador (leve, sem travar) */
+@supports (animation-timeline: view()){
+@media (prefers-reduced-motion:no-preference){
+.rail{perspective:1000px}
+.rail .card{animation:flow3d linear both;animation-timeline:view(inline);will-change:transform}
+@keyframes flow3d{
+  0%{transform:rotateY(32deg) scale(.86);opacity:.55}
+  40%,60%{transform:none;opacity:1}
+  100%{transform:rotateY(-32deg) scale(.86);opacity:.55}}
+}}
 .card img{content-visibility:auto}
 @media (hover:none){.cat-t,.chan .ch{--rx:0deg!important}}
 </style>
