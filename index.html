@@ -889,7 +889,7 @@ window.MEGA_CONFIG = { firebase: {
 }};
 </script>
 
-<div class="demobar" id="demoBar" hidden><div class="wrap"><b>Modo demonstração.</b><span>Os produtos e pedidos ficam só neste navegador. Para os clientes verem as suas mudanças, conecte o Firebase (veja o LEIA-ME.md).</span></div></div>
+<div class="demobar" id="demoBar" hidden></div>
 
 <a class="skip" href="#categorias">Pular para as categorias</a>
 <div id="storeView">
@@ -908,7 +908,7 @@ window.MEGA_CONFIG = { firebase: {
   <div class="hazard">
   </div>
 </header>
-<div class="closed" id="closedBar" hidden>A loja não está aceitando pedidos no momento. Você pode ver o catálogo e voltar mais tarde.</div>
+<div class="closed" id="closedBar" hidden></div>
 
 <main id="topo">
   <section class="hx home-only" id="inicio">
@@ -1816,11 +1816,11 @@ function onProducts(){
   if(drawerOpen()&&view==='cart')renderDrawer();
   renderPList()}
 function onSettings(){
-  $('closedBar').hidden=open_();setWa();renderGrid();renderHome();
+  $('closedBar').hidden=open_();$('closedBar').textContent=open_()?'':'A loja não está aceitando pedidos no momento. Você pode ver o catálogo e voltar mais tarde.';setWa();renderGrid();renderHome();
   if(drawerOpen()&&view!=='done')renderDrawer();
   fillSettings()}
 function start(b){
-  B=b;$('demoBar').hidden=B.mode!=='local';
+  B=b;$('demoBar').hidden=B.mode!=='local';if(B.mode==='local')$('demoBar').innerHTML='<div class="wrap"><b>Modo demonstração.</b><span>Os produtos e pedidos ficam só neste navegador. Para os clientes verem as suas mudanças, conecte o Firebase (veja o LEIA-ME.md).</span></div>';
   B.watchProducts(function(l){products=l;onProducts()});
   B.watchSettings(function(s){settings=s||{};onSettings()});
   B.onAuth(function(u){

@@ -107,3 +107,7 @@ O site fica na Cloudflare (Workers, plano gratuito, permite uso comercial): http
 - O `index.html` tem título, descrição, imagem de compartilhamento e os dados da loja no formato que o Google lê (schema.org, tipo AutoPartsStore).
 - Se o endereço do site mudar (por exemplo, para um domínio próprio), troque o endereço em `robots.txt`, `sitemap.xml` e no topo do `index.html` (canonical, og:url, og:image e o bloco ld+json).
 - Para o Google Search Console, use a verificação por "Tag HTML": cole a tag no topo do `index.html`, logo abaixo da linha `<meta charset="utf-8">`.
+
+## 10. Leitura por buscadores e ferramentas de IA
+
+A loja monta os produtos com JavaScript. Para quem não roda JavaScript (alguns robôs de busca e ferramentas de IA), o arquivo `src/worker.js` acrescenta na página inicial a lista de produtos ativos em HTML simples (dentro de `<noscript>`) e em dados estruturados (schema.org ItemList). Os dados vêm do Firestore (só nome, preço, categoria, veículo e descrição, sem fotos) e ficam em cache por 10 minutos. O visual do site não muda.
