@@ -856,6 +856,10 @@ footer{padding-block:6px 20px}
 }}
 .card img{content-visibility:auto}
 @media (hover:none){.cat-t,.chan .ch{--rx:0deg!important}}
+
+.stock-note{display:flex;align-items:center;gap:8px;margin:6px 0 0;font-size:14px;color:var(--muted)}
+.stock-note::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:#f5a524;box-shadow:0 0 0 3px rgba(245,165,36,.2)}
+p.stock-note[style*="center"]{justify-content:center;margin:4px 0 0}
 </style>
 </head>
 <body>
@@ -932,6 +936,7 @@ window.MEGA_CONFIG = { firebase: {
   <section class="sec home-only" id="destaques"><div class="wrap">
     <div class="sec-h reveal"><div><div class="eyebrow">Destaques</div><h2 class="disp">Mais procurados</h2></div><button class="more" type="button" data-go="catalogo">Ver todos</button></div>
     <div class="rail-wrap"><button class="rail-btn l" type="button" aria-label="Anterior" data-rail="-1">‹</button><div class="rail" id="hlRail" tabindex="0" role="region" aria-label="Produtos em destaque"></div><button class="rail-btn r" type="button" aria-label="Próximo" data-rail="1">›</button></div>
+    <p class="stock-note" style="text-align:center">Estoque sujeito a confirmação no atendimento.</p>
     <div class="see-all"><button class="btn-x red" type="button" data-go="catalogo">Ver todos os produtos</button></div>
   </div></section>
 
@@ -971,6 +976,7 @@ window.MEGA_CONFIG = { firebase: {
         <div>
           <h2 class="disp">Catálogo</h2>
           <p id="resCount" aria-live="polite"></p>
+          <p class="stock-note">Estoque sujeito a confirmação. O vendedor confirma a disponibilidade pelo WhatsApp antes de fechar o pedido.</p>
         </div>
         <div class="tools">
           <select id="veh" aria-label="Filtrar por veículo"></select>
@@ -1492,7 +1498,7 @@ function renderDrawer(){
     '<label class="chk-r"><input type="checkbox" name="remember"'+(cust.remember?' checked':'')+'> Lembrar meu nome e WhatsApp neste aparelho</label>'+
     '<p class="fld-note">Usamos seu nome e WhatsApp só para atender este pedido. Veja como cuidamos dos seus dados na <a href="#privacidade">Política de privacidade</a>.</p>'+
     (formErr?'<p class="err" role="alert">'+esc(formErr)+'</p>':'')+'</form></div>'+
-    '<div class="df">'+totals+'<p class="muted" style="font-size:13px;margin:0 0 8px">Ao enviar, abrimos o WhatsApp com o seu pedido pronto. Atendimento '+hoursTxt()+'.</p><button class="go" type="submit" form="coForm"'+(sending||!open_()?' disabled':'')+'>'+(sending?'Enviando...':'Enviar pedido pelo WhatsApp')+'</button><button class="ghost" type="button" data-act="cart">Voltar ao carrinho</button></div>';return}
+    '<div class="df">'+totals+'<p class="muted" style="font-size:13px;margin:0 0 8px">Ao enviar, abrimos o WhatsApp com o seu pedido pronto. O vendedor confirma o estoque e o valor final. Atendimento '+hoursTxt()+'.</p><button class="go" type="submit" form="coForm"'+(sending||!open_()?' disabled':'')+'>'+(sending?'Enviando...':'Enviar pedido pelo WhatsApp')+'</button><button class="ghost" type="button" data-act="cart">Voltar ao carrinho</button></div>';return}
   b.innerHTML='<div class="db">'+items+'</div><div class="df">'+totals+
   (open_()?'':'<p class="err">A loja não está aceitando pedidos agora.</p>')+
   '<button class="go" type="button" data-act="checkout"'+(open_()?'':' disabled')+'>Continuar</button></div>'}
@@ -1581,7 +1587,7 @@ function renderPForm(){
   '<label class="f" for="pfCat">Categoria<input id="pfCat" list="catList" value="'+esc(p.category)+'"><datalist id="catList">'+cats.map(function(c){return '<option value="'+esc(c)+'">'}).join('')+'</datalist></label>'+
   '<label class="f" for="pfVeh">Caminhão compatível: marca e modelo (opcional)<input id="pfVeh" placeholder="Scania R 450, Volvo FH, Universal..." value="'+esc(p.vehicle)+'"></label>'+
   '<label class="f full" for="pfDesc">Descrição curta (opcional)<textarea id="pfDesc">'+esc(p.desc)+'</textarea></label>'+
-  '<div class="full photorow"><div class="thumbs">'+(formImages.length?formImages.map(function(im,i){return '<div class="pth"><img src="'+esc(im)+'" alt="Foto '+(i+1)+'"><button class="px" type="button" data-a="rmimg" data-i="'+i+'" aria-label="Remover foto '+(i+1)+'">×</button>'+(i===0?'<span class="pc">Principal</span>':'<button class="pk" type="button" data-a="mkimg" data-i="'+i+'">Principal</button>')+'</div>'}).join(''):'<div class="prev" style="display:grid;place-items:center;color:#a9a9af;font-size:13px">Sem foto</div>')+'</div><div><label class="f" for="pfFile">Fotos do produto (até 5)<input id="pfFile" type="file" accept="image/*" multiple></label><p class="muted" style="font-size:13px;margin:6px 0 0">A primeira é a principal. Na loja, o cliente arrasta a foto para o lado para ver as outras.</p></div></div>'+
+  '<div class="full photorow"><div class="thumbs">'+(formImages.length?formImages.map(function(im,i){return '<div class="pth"><img src="'+esc(im)+'" alt="Foto '+(i+1)+'"><button class="px" type="button" data-a="rmimg" data-i="'+i+'" aria-label="Remover foto '+(i+1)+'">×</button>'+(i===0?'<span class="pc">Principal</span>':'<button class="pk" type="button" data-a="mkimg" data-i="'+i+'">Principal</button>')+'</div>'}).join(''):'<div class="prev" style="display:grid;place-items:center;color:#a9a9af;font-size:13px">Sem foto</div>')+'</div><div><label class="f" for="pfFile">Fotos do produto (até 10)<input id="pfFile" type="file" accept="image/*" multiple></label><p class="muted" style="font-size:13px;margin:6px 0 0">A primeira é a principal. Na loja, o cliente arrasta a foto para o lado para ver as outras.</p></div></div>'+
   v3dFormHtml()+
   '<label class="chk full"><input type="checkbox" id="pfActive"'+(p.active!==false?' checked':'')+'> Mostrar na loja</label></div>'+
   '<p class="err" id="pfErr" role="alert" hidden></p><div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap"><button class="btn pri" type="submit" id="pfSave">Salvar produto</button><button class="btn" type="button" data-a="cancel">Cancelar</button></div></form>'}
@@ -1784,9 +1790,9 @@ function collectForm(){
   return {id:editing&&editing.id,name:$('pfName').value,price:$('pfPrice').value.replace(',','.'),oldPrice:$('pfOld').value.replace(',','.'),category:$('pfCat').value,vehicle:$('pfVeh').value,desc:$('pfDesc').value,active:$('pfActive').checked,pos:editing&&editing.pos,v3d:(arguments[0]?formV3d:v3dRead())}}
 ab.addEventListener('change',function(e){
   if(e.target.id==='pfFile'&&e.target.files.length){
-    var fs=Array.prototype.slice.call(e.target.files).slice(0,5-formImages.length);
-    if(!fs.length){pfError('Máximo de 5 fotos por produto.');return}
-    Promise.all(fs.map(fileToData)).then(function(ds){var cur=collectForm();formImages=formImages.concat(ds).slice(0,5);editing=cur;renderPForm()}).catch(function(){pfError('Não foi possível ler essa imagem.')})}
+    var fs=Array.prototype.slice.call(e.target.files).slice(0,10-formImages.length);
+    if(!fs.length){pfError('Máximo de 10 fotos por produto.');return}
+    Promise.all(fs.map(fileToData)).then(function(ds){var cur=collectForm();formImages=formImages.concat(ds).slice(0,10);editing=cur;renderPForm()}).catch(function(){pfError('Não foi possível ler essa imagem.')})}
   else if(e.target.id==='ofl'){ordFilter=e.target.value;renderOrders()}
   else if(e.target.dataset&&e.target.dataset.pos){moveProduct(e.target.dataset.pos,(parseInt(e.target.value,10)||1)-1)}
   else if(e.target.dataset&&e.target.dataset.ost){B.updateOrder(e.target.dataset.ost,{status:e.target.value}).then(function(){toast('Situação atualizada')}).catch(function(){toast('Não foi possível atualizar')})}});
