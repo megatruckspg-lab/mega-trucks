@@ -229,6 +229,10 @@ footer a{color:var(--ink-muted)}
 .photorow{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
 .prow{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
 .prow:last-child{border-bottom:0}
+.fbtn{display:inline-flex;align-items:center;gap:6px}.fbtn.on{border-color:var(--accent);color:var(--accent)}
+.pfilt{display:flex;gap:8px;flex-wrap:wrap;padding:10px 0 12px;border-bottom:1px solid var(--line)}
+.pfilt .chip{font:inherit;font-size:14px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:inherit;cursor:pointer;min-height:36px}
+.pfilt .chip span{opacity:.6;margin-left:2px}.pfilt .chip.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}.pfilt .chip.on span{opacity:.8}
 .prow .ph{width:64px;height:64px;border-radius:8px;overflow:hidden;background:var(--ink);color:var(--accent-hi);display:grid;place-items:center}
 .prow .ph img{width:100%;height:100%;object-fit:cover}
 .prow .ph svg{width:36px;height:36px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
@@ -1145,7 +1149,7 @@ var B=null,products=[],settings={},user=null,orders=[],ordersErr='',unOrders=nul
 var cart={},favs=[],cust={name:'',phone:'',address:'',notes:'',delivery:'retirada',payment:'Pix',seller:'loja'};
 var st={q:'',cat:'Todas',veh:'Todos',fav:false,sort:'pos'};
 var view='cart',doneOrder=null,doneSel=null,sending=false,formErr='';
-var aTab='orders',editing=null,formImages=[],confirmDel='',confirmOrd='',ordFilter='todos';
+var aTab='orders',editing=null,formImages=[],confirmDel='',confirmOrd='',ordFilter='todos',pCat='',pFiltOpen=false;
 try{var c0=JSON.parse(localStorage.getItem('mt-cart')||'{}');Object.keys(c0).forEach(function(k){if(c0[k]>0)cart[k]=Math.min(99,c0[k])})}catch(e){}
 try{favs=JSON.parse(localStorage.getItem('mt-favs')||'[]')}catch(e){favs=[]}
 try{var k0=JSON.parse(localStorage.getItem('mt-cust')||'{}');if(k0.remember){cust.remember=true;['name','phone','seller'].forEach(function(f){if(typeof k0[f]==='string')cust[f]=k0[f]})}}catch(e){}
@@ -1571,11 +1575,16 @@ function renderOrders(){
     '<div class="of"><b style="font-size:18px">Total '+money(o.total)+'</b><label class="muted">Situação <select data-ost="'+esc(o.id)+'">'+STATUS.map(function(s){return '<option value="'+s[0]+'"'+(o.status===s[0]?' selected':'')+'>'+s[1]+'</option>'}).join('')+'</select></label><button class="btn'+(confirmOrd===o.id?' sure':'')+'" type="button" data-a="odel" data-id="'+esc(o.id)+'">'+(confirmOrd===o.id?'Confirmar exclusão':'Excluir venda')+'</button></div></article>'}).join('')}
 function renderPList(){
   if(!$('pList'))return;
-  var l=sortedProducts();
-  $('pList').innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px"><b>'+l.length+' produto'+(l.length===1?'':'s')+'</b><span class="muted" style="font-size:14px">Use o número ou as setas para mudar a ordem na loja.</span><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="button" data-a="optimg" title="Diminui o peso das fotos já cadastradas para a loja abrir mais rápido">Otimizar fotos</button><button class="btn pri" type="button" data-a="new">+ Novo produto</button></span></div>'+
-  (l.length?l.map(function(p,ix){
+  var all=sortedProducts(),cn={};all.forEach(function(p){var c=p.category||'Sem categoria';cn[c]=(cn[c]||0)+1});
+  var cl=Object.keys(cn).sort(function(a,b){return a.localeCompare(b,'pt-BR')});if(pCat&&!cn[pCat])pCat='';
+  var l=all.map(function(p,i){return {p:p,i:i}}).filter(function(x){return !pCat||(x.p.category||'Sem categoria')===pCat});
+  var fb='<button class="btn fbtn'+(pFiltOpen||pCat?' on':'')+'" type="button" data-a="pfilt" aria-expanded="'+pFiltOpen+'" aria-controls="pFilt"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg>Filtrar'+(pCat?' (1)':'')+'</button>';
+  var fp=pFiltOpen?'<div class="pfilt" id="pFilt" role="group" aria-label="Filtrar por categoria"><button class="chip'+(!pCat?' on':'')+'" type="button" data-a="pcat" data-c="" aria-pressed="'+!pCat+'">Todas <span>'+all.length+'</span></button>'+cl.map(function(c){return '<button class="chip'+(pCat===c?' on':'')+'" type="button" data-a="pcat" data-c="'+esc(c)+'" aria-pressed="'+(pCat===c)+'">'+esc(c)+' <span>'+cn[c]+'</span></button>'}).join('')+'</div>':'';
+  var tag=pCat&&!pFiltOpen?'<div class="pfilt"><button class="chip on" type="button" data-a="pcat" data-c="" aria-label="Limpar filtro '+esc(pCat)+'">'+esc(pCat)+' ×</button></div>':'';
+  $('pList').innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px"><b>'+(pCat?l.length+' de '+all.length:l.length)+' produto'+((pCat?all.length:l.length)===1?'':'s')+'</b><span class="muted" style="font-size:14px">Use o número ou as setas para mudar a ordem na loja.</span><span style="display:flex;gap:8px;flex-wrap:wrap">'+fb+'<button class="btn" type="button" data-a="optimg" title="Diminui o peso das fotos já cadastradas para a loja abrir mais rápido">Otimizar fotos</button><button class="btn pri" type="button" data-a="new">+ Novo produto</button></span></div>'+fp+tag+
+  (l.length?l.map(function(x){var p=x.p,ix=x.i;
     return '<div class="prow"><div class="ph">'+(imgs(p)[0]?'<img src="'+esc(imgs(p)[0])+'" alt="">':icon(p.category))+'</div><div><h4>'+esc(p.name)+'</h4><div class="sub">'+money(p.price)+' · '+esc(p.category||'Sem categoria')+'</div>'+(p.active===false?'<span class="pill off">Oculto na loja</span>':'')+'</div>'+
-    '<div class="acts2"><input class="pos" type="number" min="1" max="'+l.length+'" data-pos="'+esc(p.id)+'" value="'+(ix+1)+'" aria-label="Posição na loja"><button class="btn" type="button" data-a="up" data-id="'+esc(p.id)+'" aria-label="Subir">↑</button><button class="btn" type="button" data-a="down" data-id="'+esc(p.id)+'" aria-label="Descer">↓</button><button class="btn" type="button" data-a="edit" data-id="'+esc(p.id)+'">Editar</button><button class="btn'+(confirmDel===p.id?' sure':'')+'" type="button" data-a="del" data-id="'+esc(p.id)+'">'+(confirmDel===p.id?'Confirmar exclusão':'Excluir')+'</button></div></div>'}).join(''):'<p class="muted">Nenhum produto ainda. Clique em "Novo produto" para começar.</p>')}
+    '<div class="acts2"><input class="pos" type="number" min="1" max="'+all.length+'" data-pos="'+esc(p.id)+'" value="'+(ix+1)+'" aria-label="Posição na loja"><button class="btn" type="button" data-a="up" data-id="'+esc(p.id)+'" aria-label="Subir">↑</button><button class="btn" type="button" data-a="down" data-id="'+esc(p.id)+'" aria-label="Descer">↓</button><button class="btn" type="button" data-a="edit" data-id="'+esc(p.id)+'">Editar</button><button class="btn'+(confirmDel===p.id?' sure':'')+'" type="button" data-a="del" data-id="'+esc(p.id)+'">'+(confirmDel===p.id?'Confirmar exclusão':'Excluir')+'</button></div></div>'}).join(''):'<p class="muted">'+(pCat?'Nenhum produto nesta categoria.':'Nenhum produto ainda. Clique em "Novo produto" para começar.')+'</p>')}
 function renderPForm(){
   var box=$('pForm');if(!box)return;
   if(!editing){box.innerHTML='';return}
@@ -1742,6 +1751,8 @@ ab.addEventListener('click',function(e){
   if(t.dataset.tab){aTab=t.dataset.tab;showTab();return}
   var a=t.dataset.a;if(!a)return;
   if(a==='optimg'){optimizePhotos(t);return}
+  if(a==='pfilt'){pFiltOpen=!pFiltOpen;renderPList();return}
+  if(a==='pcat'){pCat=t.dataset.c||'';renderPList();return}
   if(a==='new'){editing={name:'',price:'',category:'',vehicle:'',desc:'',active:true};formImages=[];formV3d={};renderPForm();$('pForm').scrollIntoView({behavior:'smooth',block:'start'})}
   else if(a==='edit'){var p=byId(t.dataset.id);if(p){editing=Object.assign({},p);formImages=imgs(p).slice();formV3d=JSON.parse(JSON.stringify(v3dCfg(p)));renderPForm();$('pForm').scrollIntoView({behavior:'smooth',block:'start'})}}
   else if(a==='cancel'){editing=null;formImages=[];renderPForm()}
